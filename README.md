@@ -14,7 +14,6 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 - Profundidade sutil pelo cursor no desktop, com retorno suave ao centro.
 - Respostas diferentes por ingrediente: alface e molho leves; carne e base com mais inércia.
 - Nove recortes fotográficos transparentes em WebP, iluminação dinâmica e legendas responsivas.
-- Exploração por mouse, toque e teclado: destaque da camada, painel de detalhes e fechamento por Escape.
 - Título que desaparece antes das legendas; detalhes de vidro sobre fundo laranja queimado e gotas de água apenas na alface e no tomate.
 - TypeScript estrito, lint, testes de navegador e CI no GitHub Actions.
 
@@ -37,7 +36,7 @@ npm run test:e2e
 npm run preview
 ```
 
-Os onze testes cobrem abertura e fechamento, reversão durante o movimento, controles nativos de teclado, limites das camadas em quatro tamanhos de tela, sequência das legendas, profundidade do mouse, movimento reduzido e exploração por hover, clique, toque e teclado.
+Os testes cobrem abertura e fechamento, reversão durante o movimento, controles nativos de teclado, limites das camadas em quatro tamanhos de tela, sequência das legendas, profundidade do mouse e movimento reduzido.
 
 ## Como funciona
 
@@ -76,7 +75,7 @@ npx playwright install chromium
 npm run media
 ```
 
-O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de quinze segundos e usa WebM.
+O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de treze segundos e usa WebM.
 
 ## Origem visual
 
@@ -87,7 +86,3 @@ As imagens finais estão em `public/ingredients/photo/`. Para reconstruir as ver
 ```sh
 npm run assets:optimize
 ```
-
-O painel de exploração mantém a composição visível e funciona com mouse, toque e teclado.
-
-![Exploração de um ingrediente](docs/exploring.png)
