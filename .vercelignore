@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.git/
+.vercel/
+.env*
+docs/
+tests/
+test-results/
+playwright-report/
+scripts/
+.github/
+README.md
+atelier_01_anatomia_do_sabor.html
+*.log
+*.tsbuildinfo
