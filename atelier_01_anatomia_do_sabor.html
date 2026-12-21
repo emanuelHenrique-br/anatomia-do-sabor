@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier 01 — Anatomia do Sabor</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Display), Plus Jakarta Sans (UI), JetBrains Mono (Técnica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN SYSTEM TOKENS (tweakcn)
+       ========================================================================= */
+    :root {
+      /* Superfícies & Atmosfera de Estúdio */
+      --bg-studio: #0B0A09;
+      --bg-vignette: radial-gradient(
+        circle at 50% 50%,
+        rgba(36, 26, 18, 0.42) 0%,
+        rgba(11, 10, 9, 0.96) 72%,
+        #060505 100%
+      );
+
+      /* Paleta Editorial & Acentos */
+      --accent-brioche: #E5A952;
+      --accent-amber: #C97A2B;
+      --text-primary: #F5F0E8;
+      --text-secondary: #A69D91;
+
+      /* Linhas, Bordas & Brilhos */
+      --line-hairline: rgba(245, 240, 232, 0.18);
+      --line-active: rgba(229, 169, 82, 0.65);
+      --glow-warm: rgba(229, 152, 62, 0.28);
+
+      /* Tipografia */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Layout & Scrollytelling */
+      --scroll-height: 480vh;
+      --burger-width: clamp(235px, 30vw, 370px);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE (Sem overflow: hidden em html/body para scroll nativo)
+       ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-studio);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg-studio);
+      color: var(--text-primary);
+      min-height: 100dvh;
+    }
+
+    ::selection {
+      background: rgba(229, 169, 82, 0.25);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       3. ESTRUTURA DE ROLAGEM (SCROLL TRACK 480vh + PALCO FIXED 100dvh)
+       ========================================================================= */
+    .scroll-track {
+      position: relative;
+      width: 100%;
+      height: var(--scroll-height);
+      pointer-events: none;
+    }
+
+    .fixed-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--bg-vignette);
+      isolation: isolate;
+      z-index: 1;
+    }
+
+    /* Granulação cinematográfica sutil (SVG noise inline) */
+    .film-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.045;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Canvas atmosférico de partículas douradas e vapor sutil */
+    .atmosphere-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.75;
+    }
+
+    /* Halo de luz quente de estúdio atrás do hambúrguer */
+    .studio-key-light {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(76vw, 760px);
+      height: min(76vw, 760px);
+      transform: translate(-50%, -50%) scale(0.85);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(229, 152, 62, 0.34) 0%,
+        rgba(201, 122, 43, 0.14) 38%,
+        rgba(201, 122, 43, 0.03) 64%,
+        transparent 76%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    /* Sombra de contato realista na base do hambúrguer */
+    .contact-shadow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--burger-width) * 0.92);
+      height: calc(var(--burger-width) * 0.2);
+      transform: translate(-50%, 104px) scale(1);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.82) 0%,
+        rgba(0, 0, 0, 0.42) 48%,
+        transparent 75%
+      );
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+
+    /* =========================================================================
+       4. CABEÇALHO EDITORIAL, CUE DE SCROLL & ENCERRAMENTO
+       ========================================================================= */
+    .editorial-header {
+      position: absolute;
+      top: clamp(20px, 3.6vh, 40px);
+      left: clamp(20px, 4vw, 52px);
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: entranceFadeUp 1.1s var(--ease-editorial) 0.15s forwards;
+    }
+
+    .editorial-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.8vw, 11.5px);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-brioche);
+      margin-bottom: 6px;
+    }
+
+    .editorial-kicker::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--line-active);
+    }
+
+    .editorial-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(24px, 2.7vw, 40px);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .editorial-title em {
+      font-style: italic;
+      color: var(--accent-brioche);
+    }
+
+    /* Indicador dinâmico de estado/direção no canto superior direito */
+    .status-badge {
+      position: absolute;
+      top: clamp(22px, 3.8vh, 42px);
+      right: clamp(20px, 4vw, 52px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(18, 16, 14, 0.62);
+      border: 1px solid var(--line-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+      opacity: 0;
+      animation: entranceFadeUp 1.1s var(--ease-editorial) 0.25s forwards;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-brioche);
+      box-shadow: 0 0 10px var(--accent-brioche);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .status-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      min-width: 106px;
+      text-align: right;
+    }
+
+    /* Dica inicial de rolagem (desaparece suavemente entre 0% e 6%) */
+    .scroll-cue {
+      position: absolute;
+      bottom: clamp(22px, 4vh, 42px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .scroll-cue-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .scroll-cue-line {
+      position: relative;
+      width: 1px;
+      height: 36px;
+      background: var(--line-hairline);
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--accent-brioche), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* Encerramento editorial (surge suavemente no hold final 85%–100%) */
+    .closing-whisper {
+      position: absolute;
+      bottom: clamp(20px, 3.6vh, 38px);
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 120;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+      width: min(90vw, 520px);
+    }
+
+    .closing-whisper p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(19px, 1.9vw, 26px);
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .closing-whisper span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-brioche);
+    }
+
+    /* =========================================================================
+       5. TRILHO LATERAL DE PROGRESSO INTERATIVO (CLICÁVEL & ARRASTÁVEL)
+       ========================================================================= */
+    .progress-rail {
+      position: absolute;
+      right: clamp(16px, 3vw, 40px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .progress-percent {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .progress-hitarea {
+      padding: 8px 10px;
+      margin: -8px -10px;
+      cursor: pointer;
+      touch-action: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 3px;
+      height: clamp(130px, 28vh, 220px);
+      background: var(--line-hairline);
+      border-radius: 999px;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-hitarea:hover .progress-track {
+      background: rgba(245, 240, 232, 0.32);
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent-amber), var(--accent-brioche));
+      box-shadow: 0 0 12px var(--glow-warm);
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+
+    .progress-phase {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      margin-top: 4px;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       6. PALCO 3D DO HAMBÚRGUER & REFLEXO ESPECULAR (SHEEN)
+       ========================================================================= */
+    .burger-perspective {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      pointer-events: none;
+    }
+
+    /* Container externo controlado pela paralaxe suave do mouse */
+    .burger-parallax-rig {
+      position: relative;
+      width: var(--burger-width);
+      height: calc(var(--burger-width) * 0.43);
+      transform-style: preserve-3d;
+      will-change: transform;
+      opacity: 0;
+      animation: burgerEntrance 1.25s var(--ease-editorial) 0.05s forwards;
+    }
+
+    /* Container interno para levitação sutil no estado montado */
+    .burger-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Camada individual do hambúrguer */
+    .burger-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .layer-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .layer-visual svg,
+    .layer-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.52));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Feixe de brilho especular (light sweep / sheen) sincronizado ao scroll */
+    .specular-sheen {
+      position: absolute;
+      inset: -42% -25%;
+      pointer-events: none;
+      z-index: 100;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 244, 224, 0.03) 44%,
+        rgba(255, 232, 190, 0.14) 50%,
+        rgba(255, 244, 224, 0.03) 56%,
+        transparent 66%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.75;
+      transform: translate3d(-55%, 0, 40px);
+      will-change: transform, opacity;
+    }
+
+    /* =========================================================================
+       7. LEGENDAS EDITORIAIS LATERAIS (DESKTOP >= 900px)
+       ========================================================================= */
+    .layer-callout {
+      position: absolute;
+      top: 50%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+      white-space: nowrap;
+    }
+
+    .layer-callout--left {
+      right: calc(100% + 12px);
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .layer-callout--right {
+      left: calc(100% + 12px);
+      flex-direction: row;
+      text-align: left;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-brioche);
+      box-shadow: 0 0 10px var(--accent-brioche);
+      flex-shrink: 0;
+    }
+
+    .callout-line {
+      width: clamp(40px, 6.2vw, 92px);
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        var(--line-active),
+        var(--line-hairline)
+      );
+      flex-shrink: 0;
+    }
+
+    .layer-callout--left .callout-line {
+      background: linear-gradient(
+        to left,
+        var(--line-active),
+        var(--line-hairline)
+      );
+    }
+
+    .callout-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .callout-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .layer-callout--left .callout-meta {
+      justify-content: flex-end;
+    }
+
+    .callout-index {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--accent-brioche);
+    }
+
+    .callout-name {
+      font-family: var(--font-sans);
+      font-size: clamp(12px, 1vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .callout-detail {
+      font-family: var(--font-sans);
+      font-size: clamp(10.5px, 0.85vw, 12px);
+      font-weight: 300;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    /* =========================================================================
+       8. LEGENDA FLUTUANTE COMPACTA PARA MOBILE (< 900px)
+       ========================================================================= */
+    .mobile-caption-bar {
+      display: none;
+      position: absolute;
+      bottom: clamp(18px, 3.2vh, 28px);
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 125;
+      width: min(88vw, 360px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(18, 16, 14, 0.78);
+      border: 1px solid var(--line-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+      text-align: left;
+    }
+
+    .mobile-caption-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .mobile-caption-index {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--accent-brioche);
+    }
+
+    .mobile-caption-name {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .mobile-caption-detail {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       9. ANIMAÇÕES & RESPONSIVIDADE
+       ========================================================================= */
+    @keyframes entranceFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes burgerEntrance {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0% {
+        top: -100%;
+      }
+      50% {
+        top: 0%;
+      }
+      100% {
+        top: 100%;
+      }
+    }
+
+    @media (max-width: 899px) {
+      :root {
+        --burger-width: clamp(205px, 56vw, 275px);
+      }
+
+      .layer-callout {
+        display: none;
+      }
+
+      .mobile-caption-bar {
+        display: block;
+      }
+
+      .progress-phase {
+        display: none;
+      }
+
+      .status-badge {
+        top: clamp(20px, 3.2vh, 30px);
+        right: clamp(16px, 4vw, 24px);
+        padding: 6px 10px;
+      }
+
+      .status-text {
+        font-size: 9px;
+        min-width: 88px;
+      }
+
+      .closing-whisper {
+        bottom: auto;
+        top: clamp(82px, 12vh, 110px);
+      }
+    }
+
+    /* =========================================================================
+       10. ACESSIBILIDADE: PREFERS-REDUCED-MOTION
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-header,
+      .burger-parallax-rig {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .scroll-cue-line::after {
+        animation: none;
+        top: 0;
+      }
+
+      .atmosphere-canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Trilho real de rolagem (480vh) para scroll nativo infalível -->
+  <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+
+  <!-- Palco fixo centralizado (imune a quebras de position: sticky) -->
+  <main class="fixed-stage" aria-label="Experiência interativa do hambúrguer artesanal em vista explodida">
+    <!-- Atmosfera de estúdio -->
+    <div class="studio-key-light" id="studioKeyLight" aria-hidden="true"></div>
+    <canvas class="atmosphere-canvas" id="atmosphereCanvas" aria-hidden="true"></canvas>
+    <div class="contact-shadow" id="contactShadow" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Cabeçalho Editorial Minimalista -->
+    <header class="editorial-header">
+      <div class="editorial-kicker">Atelier 01</div>
+      <h1 class="editorial-title">Anatomia do <em>Sabor</em></h1>
+    </header>
+
+    <!-- Indicador de Direção / Estado -->
+    <div class="status-badge" aria-live="polite">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">MONTADO</span>
+    </div>
+
+    <!-- Palco 3D do Hambúrguer -->
+    <div class="burger-perspective">
+      <div class="burger-parallax-rig" id="burgerParallaxRig">
+        <div class="burger-stack" id="burgerStack" role="img" aria-label="Hambúrguer artesanal de nove camadas que se desmonta ao rolar para baixo e remonta ao rolar para cima">
+          <!-- As 9 camadas são renderizadas dinamicamente via BURGER_LAYERS -->
+        </div>
+        <div class="specular-sheen" id="specularSheen" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Indicador Minimalista de Scroll (0% -> 6%) -->
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span class="scroll-cue-label">Role para desmontar</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+
+    <!-- Encerramento Editorial (86% -> 100%) -->
+    <div class="closing-whisper" id="closingWhisper" aria-hidden="true">
+      <p>Nove camadas. Equilíbrio absoluto.</p>
+      <span>Role para cima para remontar</span>
+    </div>
+
+    <!-- Legenda Flutuante Dinâmica (Mobile < 900px) -->
+    <aside class="mobile-caption-bar" id="mobileCaptionBar" aria-live="polite">
+      <div class="mobile-caption-top">
+        <span class="mobile-caption-name" id="mobileCaptionName">Pão Brioche</span>
+        <span class="mobile-caption-index" id="mobileCaptionIndex">01 / 09</span>
+      </div>
+      <div class="mobile-caption-detail" id="mobileCaptionDetail">
+        Glaceado na manteiga &amp; gergelim tostado
+      </div>
+    </aside>
+
+    <!-- Trilho Vertical de Progresso (Clicável & Arrastável) -->
+    <aside class="progress-rail" aria-label="Controle de progresso da vista explodida">
+      <span class="progress-percent" id="progressPercent">00%</span>
+      <div class="progress-hitarea" id="progressHitarea" role="slider" tabindex="0" aria-label="Progresso da desmontagem do hambúrguer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <span class="progress-phase" id="progressPhase">Montado</span>
+    </aside>
+  </main>
+
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO CENTRAL (Ajuste velocidade, espaçamento e imagens aqui)
+       ========================================================================= */
+    const CONFIG = {
+      // Inércia base do scroll (0.08–0.12 = fluido e responsivo)
+      scrollDamping: 0.095,
+
+      // Ponto do scroll (0..1) em que a explosão completa e inicia o respiro final (86% -> 100%)
+      holdStart: 0.86,
+
+      // Multiplicador de separação vertical entre as camadas no estado explodido
+      spreadMultiplierDesktop: 1.0,
+      spreadMultiplierMobile: 0.86,
+
+      // Intensidade da paralaxe 3D do mouse no desktop (graus)
+      mouseTiltStrengthY: 7,
+      mouseTiltStrengthX: 4,
+      mouseDamping: 0.08,
+
+      // Levitação sutil no estado montado (0%) e no respiro final (86%–100%)
+      idleFloatAmplitude: 5.0,
+      idleFloatSpeed: 0.0017
+    };
+
+    /* =========================================================================
+       DEFINIÇÃO MODULAR DAS 9 CAMADAS (Ordem física real + peso individual)
+       `assembledY`: posições bem compactas para o lanche 100% fechado em 0%
+       `damping`: ingredientes leves (molho/alface) respondem mais rápido; pesados (carne/base) têm mais inércia
+       `imageSrc`: preencha com './caminho/camada.png' para trocar o SVG por foto real
+       ========================================================================= */
+    const BURGER_LAYERS = [
+      {
+        id: 'top-bun',
+        index: '01',
+        name: 'Pão Brioche',
+        detail: 'Glaceado na manteiga & gergelim tostado',
+        side: 'right',
+        zIndex: 90,
+        assembledY: -56,
+        explodedSlot: -4,
+        tiltX: -6,
+        tiltZ: -1.8,
+        scaleExploded: 1.02,
+        damping: 0.115,
+        velocityTilt: 1.2,
+        calloutStart: 0.14,
+        imageSrc: null
+      },
+      {
+        id: 'sauce',
+        index: '02',
+        name: 'Molho Artesanal',
+        detail: 'Emulsão defumada com páprica e ervas',
+        side: 'left',
+        zIndex: 80,
+        assembledY: -34,
+        explodedSlot: -3,
+        tiltX: -4,
+        tiltZ: 1.4,
+        scaleExploded: 1.01,
+        damping: 0.135,
+        velocityTilt: 1.5,
+        calloutStart: 0.21,
+        imageSrc: null
+      },
+      {
+        id: 'lettuce',
+        index: '03',
+        name: 'Alface Crespa',
+        detail: 'Folhas frescas colhidas na hora',
+        side: 'right',
+        zIndex: 70,
+        assembledY: -24,
+        explodedSlot: -2,
+        tiltX: -2.5,
+        tiltZ: -1.2,
+        scaleExploded: 1.04,
+        damping: 0.145,
+        velocityTilt: 1.6,
+        calloutStart: 0.28,
+        imageSrc: null
+      },
+      {
+        id: 'tomato',
+        index: '04',
+        name: 'Tomate Caqui',
+        detail: 'Fatias finas com flor de sal',
+        side: 'left',
+        zIndex: 60,
+        assembledY: -13,
+        explodedSlot: -1,
+        tiltX: -1.5,
+        tiltZ: 1.6,
+        scaleExploded: 1.02,
+        damping: 0.105,
+        velocityTilt: 1.0,
+        calloutStart: 0.35,
+        imageSrc: null
+      },
+      {
+        id: 'onion-pickles',
+        index: '05',
+        name: 'Cebola Roxa & Picles',
+        detail: 'Anéis crus e conserva crocante',
+        side: 'right',
+        zIndex: 50,
+        assembledY: -5,
+        explodedSlot: 0,
+        tiltX: 0,
+        tiltZ: -1.5,
+        scaleExploded: 1.03,
+        damping: 0.125,
+        velocityTilt: 1.3,
+        calloutStart: 0.42,
+        imageSrc: null
+      },
+      {
+        id: 'cheddar',
+        index: '06',
+        name: 'Cheddar Envelhecido',
+        detail: 'Fatia dupla em ponto de fusão',
+        side: 'left',
+        zIndex: 40,
+        assembledY: 5,
+        explodedSlot: 1,
+        tiltX: 1.5,
+        tiltZ: 1.2,
+        scaleExploded: 1.03,
+        damping: 0.11,
+        velocityTilt: 1.1,
+        calloutStart: 0.49,
+        imageSrc: null
+      },
+      {
+        id: 'patty',
+        index: '07',
+        name: 'Blend Artesanal',
+        detail: '180g selado na brasa alta',
+        side: 'right',
+        zIndex: 30,
+        assembledY: 16,
+        explodedSlot: 2,
+        tiltX: 2.5,
+        tiltZ: -1.0,
+        scaleExploded: 1.04,
+        damping: 0.082,
+        velocityTilt: 0.7,
+        calloutStart: 0.56,
+        imageSrc: null
+      },
+      {
+        id: 'bacon',
+        index: '08',
+        name: 'Bacon Defumado',
+        detail: 'Tiras caramelizadas e crocantes',
+        side: 'left',
+        zIndex: 20,
+        assembledY: 31,
+        explodedSlot: 3,
+        tiltX: 4,
+        tiltZ: 1.8,
+        scaleExploded: 1.02,
+        damping: 0.10,
+        velocityTilt: 0.95,
+        calloutStart: 0.63,
+        imageSrc: null
+      },
+      {
+        id: 'bottom-bun',
+        index: '09',
+        name: 'Base Brioche',
+        detail: 'Tostada na manteiga clarificada',
+        side: 'right',
+        zIndex: 10,
+        assembledY: 46,
+        explodedSlot: 4,
+        tiltX: 6,
+        tiltZ: -0.8,
+        scaleExploded: 1.0,
+        damping: 0.078,
+        velocityTilt: 0.6,
+        calloutStart: 0.70,
+        imageSrc: null
+      }
+    ];
+
+    /* =========================================================================
+       BIBLIOTECA DE SVGs MULTICAMADA (Alta definição, luz de estúdio e textura)
+       ========================================================================= */
+    const LAYER_SVGS = {
+      'top-bun': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bunTopGrad" cx="46%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#F6C873" />
+              <stop offset="35%" stop-color="#DC8D35" />
+              <stop offset="72%" stop-color="#A85719" />
+              <stop offset="100%" stop-color="#6B2F0B" />
+            </radialGradient>
+            <linearGradient id="bunRimGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7B56A" />
+              <stop offset="100%" stop-color="#8C4818" />
+            </linearGradient>
+            <linearGradient id="bunGloss" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#FFF5DE" stop-opacity="0.62" />
+              <stop offset="50%" stop-color="#FFE0A3" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#FFF5DE" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Base interna levemente tostada -->
+          <ellipse cx="210" cy="128" rx="164" ry="26" fill="url(#bunRimGrad)" />
+          <!-- Cúpula do pão brioche -->
+          <path d="M46 126 C46 56, 114 22, 210 22 C306 22, 374 56, 374 126 C374 142, 304 150, 210 150 C116 150, 46 142, 46 126 Z" fill="url(#bunTopGrad)" />
+          <!-- Reflexo especular de manteiga glaceada -->
+          <path d="M98 66 C130 38, 224 30, 294 52 C258 46, 168 48, 118 78 C105 85, 90 74, 98 66 Z" fill="url(#bunGloss)" />
+          <ellipse cx="152" cy="54" rx="28" ry="8" transform="rotate(-14 152 54)" fill="#FFF7E6" fill-opacity="0.32" />
+          <!-- Sementes de gergelim tostado -->
+          <g fill="#F8E7C2" stroke="#9C6221" stroke-width="0.7">
+            <ellipse cx="145" cy="48" rx="5.2" ry="2.5" transform="rotate(-18 145 48)" />
+            <ellipse cx="182" cy="39" rx="5.5" ry="2.4" transform="rotate(8 182 39)" />
+            <ellipse cx="218" cy="36" rx="5.2" ry="2.5" transform="rotate(-6 218 36)" />
+            <ellipse cx="255" cy="44" rx="5.4" ry="2.4" transform="rotate(16 255 44)" />
+            <ellipse cx="288" cy="56" rx="5.0" ry="2.3" transform="rotate(26 288 56)" />
+            <ellipse cx="118" cy="68" rx="5.0" ry="2.3" transform="rotate(-28 118 68)" />
+            <ellipse cx="158" cy="65" rx="5.4" ry="2.5" transform="rotate(12 158 65)" />
+            <ellipse cx="198" cy="57" rx="5.6" ry="2.5" transform="rotate(-12 198 57)" />
+            <ellipse cx="238" cy="58" rx="5.2" ry="2.4" transform="rotate(14 238 58)" />
+            <ellipse cx="274" cy="70" rx="5.2" ry="2.4" transform="rotate(-20 274 70)" />
+            <ellipse cx="312" cy="78" rx="4.8" ry="2.3" transform="rotate(30 312 78)" />
+            <ellipse cx="96" cy="88" rx="4.8" ry="2.2" transform="rotate(-34 96 88)" />
+            <ellipse cx="136" cy="84" rx="5.3" ry="2.4" transform="rotate(10 136 84)" />
+            <ellipse cx="176" cy="79" rx="5.5" ry="2.5" transform="rotate(-8 176 79)" />
+            <ellipse cx="216" cy="76" rx="5.2" ry="2.5" transform="rotate(18 216 76)" />
+            <ellipse cx="256" cy="82" rx="5.4" ry="2.4" transform="rotate(-14 256 82)" />
+            <ellipse cx="294" cy="92" rx="5.0" ry="2.3" transform="rotate(20 294 92)" />
+            <ellipse cx="118" cy="102" rx="4.9" ry="2.2" transform="rotate(-16 118 102)" />
+            <ellipse cx="192" cy="96" rx="5.3" ry="2.4" transform="rotate(6 192 96)" />
+            <ellipse cx="242" cy="98" rx="5.1" ry="2.3" transform="rotate(-10 242 98)" />
+          </g>
+        </svg>
+      `,
+
+      'sauce': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sauceGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#FFF2D6" />
+              <stop offset="48%" stop-color="#F1C98B" />
+              <stop offset="100%" stop-color="#C98944" />
+            </linearGradient>
+          </defs>
+          <!-- Corpo cremoso com gotas orgânicas -->
+          <path d="M74 96 C78 76, 134 66, 210 66 C286 66, 344 76, 346 96 C348 112, 326 118, 308 115 C295 113, 290 132, 276 130 C262 128, 258 116, 238 118 C218 120, 212 138, 196 136 C180 134, 178 116, 156 117 C134 118, 128 129, 114 126 C98 123, 72 112, 74 96 Z" fill="url(#sauceGrad)" />
+          <!-- Espiral de textura e brilho -->
+          <path d="M110 92 C142 78, 274 78, 312 94" stroke="#FFF9EC" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55" />
+          <path d="M148 104 C188 96, 238 96, 276 105" stroke="#FFF9EC" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.4" />
+          <!-- Pontinhos de ervas e páprica defumada -->
+          <g fill="#5D6B37" opacity="0.85">
+            <circle cx="136" cy="88" r="2" />
+            <circle cx="174" cy="96" r="1.8" />
+            <circle cx="212" cy="85" r="2.1" />
+            <circle cx="256" cy="94" r="1.7" />
+            <circle cx="294" cy="89" r="2" />
+            <circle cx="196" cy="112" r="1.8" />
+          </g>
+          <g fill="#B54223" opacity="0.75">
+            <circle cx="152" cy="100" r="1.6" />
+            <circle cx="228" cy="102" r="1.8" />
+            <circle cx="274" cy="108" r="1.5" />
+            <circle cx="118" cy="98" r="1.5" />
+          </g>
+        </svg>
+      `,
+
+      'lettuce': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lettuceDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3E8E2E" />
+              <stop offset="100%" stop-color="#1E5218" />
+            </linearGradient>
+            <linearGradient id="lettuceBright" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#9BE15D" />
+              <stop offset="48%" stop-color="#58B135" />
+              <stop offset="100%" stop-color="#2B6E1F" />
+            </linearGradient>
+          </defs>
+          <!-- Folhas traseiras mais escuras -->
+          <path d="M52 104 C44 82, 74 68, 102 74 C120 56, 162 56, 186 68 C214 52, 260 54, 286 70 C318 60, 366 72, 370 98 C374 118, 336 128, 304 122 C276 136, 224 134, 198 124 C166 136, 118 134, 94 120 C68 126, 56 116, 52 104 Z" fill="url(#lettuceDark)" />
+          <!-- Folhas frontais crespas e vibrantes -->
+          <path d="M40 96 C48 76, 78 78, 94 88 C108 68, 146 66, 166 80 C188 64, 232 62, 254 80 C280 66, 320 70, 336 86 C356 76, 384 86, 378 106 C372 122, 342 124, 320 116 C304 132, 268 132, 246 118 C224 134, 182 134, 162 118 C138 132, 98 130, 82 116 C58 122, 34 112, 40 96 Z" fill="url(#lettuceBright)" />
+          <!-- Nervuras claras sutis -->
+          <path d="M98 104 Q146 88 188 98 M224 96 Q272 86 322 102 M162 110 Q210 100 256 110" stroke="#D5F8A8" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.52" />
+        </svg>
+      `,
+
+      'tomato': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tomatoSkin" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F04736" />
+              <stop offset="68%" stop-color="#C92219" />
+              <stop offset="100%" stop-color="#7F110C" />
+            </radialGradient>
+            <radialGradient id="tomatoFlesh" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#FF7C6B" />
+              <stop offset="60%" stop-color="#DF2F24" />
+              <stop offset="100%" stop-color="#A81912" />
+            </radialGradient>
+          </defs>
+          <!-- Fatia esquerda -->
+          <g transform="translate(-52, 4) rotate(-3 210 90)">
+            <ellipse cx="210" cy="98" rx="92" ry="26" fill="#7C110C" />
+            <ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#tomatoSkin)" />
+            <ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#tomatoFlesh)" />
+            <ellipse cx="176" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="244" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="176" cy="89" rx="5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <ellipse cx="244" cy="91" rx="5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+          </g>
+          <!-- Fatia direita sobreposta -->
+          <g transform="translate(56, 2) rotate(3 210 90)">
+            <ellipse cx="210" cy="98" rx="92" ry="26" fill="#7C110C" />
+            <ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#tomatoSkin)" />
+            <ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#tomatoFlesh)" />
+            <ellipse cx="178" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="242" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="180" cy="89" rx="4.5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <ellipse cx="242" cy="90" rx="4.5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <!-- Brilho úmido -->
+            <path d="M156 80 Q210 71 264 80" stroke="#FFF2EE" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45" />
+          </g>
+        </svg>
+      `,
+
+      'onion-pickles': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pickleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87B952" />
+              <stop offset="100%" stop-color="#3E6B24" />
+            </linearGradient>
+          </defs>
+          <!-- Medalhões de picles -->
+          <g>
+            <ellipse cx="132" cy="98" rx="44" ry="15" fill="#2E5119" />
+            <ellipse cx="132" cy="92" rx="44" ry="15" fill="url(#pickleGrad)" stroke="#2F541A" stroke-width="2.5" stroke-dasharray="6 3" />
+            <ellipse cx="132" cy="92" rx="28" ry="8" fill="#B8DC85" fill-opacity="0.45" />
+          </g>
+          <g>
+            <ellipse cx="286" cy="96" rx="46" ry="15" fill="#2E5119" />
+            <ellipse cx="286" cy="90" rx="46" ry="15" fill="url(#pickleGrad)" stroke="#2F541A" stroke-width="2.5" stroke-dasharray="6 3" />
+            <ellipse cx="286" cy="90" rx="28" ry="8" fill="#B8DC85" fill-opacity="0.45" />
+          </g>
+          <!-- Anéis de cebola roxa translúcida -->
+          <g fill="none">
+            <ellipse cx="196" cy="94" rx="68" ry="20" stroke="#7A2156" stroke-width="10" />
+            <ellipse cx="196" cy="92" rx="68" ry="20" stroke="#D78BB6" stroke-width="4.5" stroke-opacity="0.85" />
+            <ellipse cx="236" cy="98" rx="58" ry="17" stroke="#641845" stroke-width="9" />
+            <ellipse cx="236" cy="96" rx="58" ry="17" stroke="#EBC0D8" stroke-width="4" stroke-opacity="0.9" />
+          </g>
+        </svg>
+      `,
+
+      'cheddar': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cheddarGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#FFD452" />
+              <stop offset="46%" stop-color="#F49D1A" />
+              <stop offset="100%" stop-color="#C96508" />
+            </linearGradient>
+            <linearGradient id="cheddarSheen" x1="0" y1="0" x2="1" y2="0.6">
+              <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Manta de cheddar derretido com pontas caídas -->
+          <path d="M54 88 C62 70, 140 62, 210 62 C280 62, 358 70, 366 88 C372 102, 354 126, 336 124 C318 122, 304 108, 276 112 C248 116, 232 146, 210 144 C188 142, 174 114, 144 112 C116 110, 102 128, 82 124 C64 120, 48 102, 54 88 Z" fill="url(#cheddarGrad)" />
+          <!-- Reflexo quente de queijo fundido -->
+          <path d="M92 80 C142 70, 268 70, 326 82 C292 84, 142 84, 92 80 Z" fill="url(#cheddarSheen)" />
+          <path d="M198 114 Q210 132 222 114" stroke="#FFE694" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5" />
+        </svg>
+      `,
+
+      'patty': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="pattyTop" cx="44%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#7B4128" />
+              <stop offset="52%" stop-color="#4A2113" />
+              <stop offset="100%" stop-color="#240E07" />
+            </radialGradient>
+            <linearGradient id="pattySide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5B2B19" />
+              <stop offset="100%" stop-color="#1E0B05" />
+            </linearGradient>
+          </defs>
+          <!-- Espessura lateral do blend 180g -->
+          <path d="M46 92 C46 72, 118 58, 210 58 C302 58, 374 72, 374 92 L374 116 C374 138, 302 150, 210 150 C118 150, 46 138, 46 116 Z" fill="url(#pattySide)" />
+          <!-- Topo selado na brasa -->
+          <path d="M48 90 C52 68, 120 56, 210 56 C300 56, 368 68, 372 90 C376 110, 302 124, 210 124 C118 124, 44 110, 48 90 Z" fill="url(#pattyTop)" />
+          <!-- Marcas sutis de grelha caramelizada -->
+          <g stroke="#1C0904" stroke-width="6" stroke-linecap="round" opacity="0.55">
+            <line x1="114" y1="74" x2="148" y2="106" />
+            <line x1="168" y1="68" x2="206" y2="108" />
+            <line x1="226" y1="68" x2="262" y2="108" />
+            <line x1="282" y1="74" x2="312" y2="102" />
+          </g>
+          <!-- Suculência / brilho especular da carne -->
+          <ellipse cx="164" cy="78" rx="32" ry="6" fill="#C47852" fill-opacity="0.24" />
+          <ellipse cx="268" cy="84" rx="22" ry="4.5" fill="#C47852" fill-opacity="0.18" />
+        </svg>
+      `,
+
+      'bacon': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="baconMeat" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A83A26" />
+              <stop offset="55%" stop-color="#6E1E13" />
+              <stop offset="100%" stop-color="#3E0F09" />
+            </linearGradient>
+          </defs>
+          <!-- Tira traseira -->
+          <path d="M58 92 C106 72, 158 106, 216 86 C272 68, 320 96, 364 84 C368 96, 362 106, 352 108 C312 118, 266 94, 214 110 C158 126, 108 98, 66 112 C56 110, 52 100, 58 92 Z" fill="url(#baconMeat)" />
+          <path d="M72 99 C114 86, 162 112, 214 96 C268 80, 314 102, 352 94" stroke="#EBB68E" stroke-width="5" stroke-linecap="round" stroke-opacity="0.65" />
+          <!-- Tira frontal cruzada -->
+          <path d="M68 104 C122 120, 174 88, 232 104 C284 118, 326 94, 362 106 C364 118, 356 126, 344 126 C306 118, 274 136, 226 124 C172 110, 122 138, 72 122 C64 118, 62 110, 68 104 Z" fill="url(#baconMeat)" />
+          <path d="M84 113 C130 124, 176 98, 230 112 C280 124, 318 106, 348 114" stroke="#F4C7A3" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.68" />
+        </svg>
+      `,
+
+      'bottom-bun': `
+        <svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="baseTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2C883" />
+              <stop offset="100%" stop-color="#C88236" />
+            </linearGradient>
+            <linearGradient id="baseSideGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C87A2E" />
+              <stop offset="65%" stop-color="#964C16" />
+              <stop offset="100%" stop-color="#5B290A" />
+            </linearGradient>
+          </defs>
+          <!-- Corpo inferior do pão brioche -->
+          <path d="M54 78 L366 78 L362 116 C358 136, 294 148, 210 148 C126 148, 62 136, 58 116 Z" fill="url(#baseSideGrad)" />
+          <!-- Superfície superior tostada na manteiga clarificada -->
+          <ellipse cx="210" cy="78" rx="156" ry="26" fill="url(#baseTopGrad)" />
+          <ellipse cx="210" cy="78" rx="138" ry="19" fill="#DDA051" fill-opacity="0.45" />
+          <!-- Linha sutil de brilho na borda -->
+          <path d="M78 122 C122 136, 298 136, 342 122" stroke="#E5A952" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.3" />
+        </svg>
+      `
+    };
+
+    /* =========================================================================
+       INICIALIZAÇÃO DO DOM & RENDERIZAÇÃO MODULAR DAS CAMADAS
+       ========================================================================= */
+    const elements = {
+      stack: document.getElementById('burgerStack'),
+      parallaxRig: document.getElementById('burgerParallaxRig'),
+      keyLight: document.getElementById('studioKeyLight'),
+      contactShadow: document.getElementById('contactShadow'),
+      sheen: document.getElementById('specularSheen'),
+      scrollCue: document.getElementById('scrollCue'),
+      closingWhisper: document.getElementById('closingWhisper'),
+      progressHitarea: document.getElementById('progressHitarea'),
+      progressTrack: document.getElementById('progressTrack'),
+      progressFill: document.getElementById('progressFill'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressPhase: document.getElementById('progressPhase'),
+      statusText: document.getElementById('statusText'),
+      statusDot: document.getElementById('statusDot'),
+      mobileCaptionBar: document.getElementById('mobileCaptionBar'),
+      mobileCaptionName: document.getElementById('mobileCaptionName'),
+      mobileCaptionIndex: document.getElementById('mobileCaptionIndex'),
+      mobileCaptionDetail: document.getElementById('mobileCaptionDetail'),
+      canvas: document.getElementById('atmosphereCanvas')
+    };
+
+    const layerNodes = [];
+
+    function buildBurgerLayers() {
+      const fragment = document.createDocumentFragment();
+
+      BURGER_LAYERS.forEach((layer) => {
+        const layerEl = document.createElement('div');
+        layerEl.className = 'burger-layer';
+        layerEl.style.zIndex = String(layer.zIndex);
+        layerEl.dataset.layerId = layer.id;
+
+        const visualEl = document.createElement('div');
+        visualEl.className = 'layer-visual';
+
+        // Suporte automático para substituição por PNG/WebP transparente
+        if (layer.imageSrc) {
+          const img = document.createElement('img');
+          img.src = layer.imageSrc;
+          img.alt = `${layer.name} — ${layer.detail}`;
+          img.loading = 'eager';
+          visualEl.appendChild(img);
+        } else {
+          visualEl.innerHTML = LAYER_SVGS[layer.id] || '';
+        }
+
+        // Legenda editorial lateral (Desktop)
+        const calloutEl = document.createElement('div');
+        calloutEl.className = `layer-callout layer-callout--${layer.side}`;
+        calloutEl.innerHTML = `
+          <span class="callout-dot"></span>
+          <span class="callout-line"></span>
+          <div class="callout-body">
+            <div class="callout-meta">
+              <span class="callout-index">${layer.index}</span>
+              <span class="callout-name">${layer.name}</span>
+            </div>
+            <span class="callout-detail">${layer.detail}</span>
+          </div>
+        `;
+
+        layerEl.appendChild(visualEl);
+        layerEl.appendChild(calloutEl);
+        fragment.appendChild(layerEl);
+
+        layerNodes.push({
+          config: layer,
+          el: layerEl,
+          calloutEl,
+          currentProgress: 0
+        });
+      });
+
+      elements.stack.appendChild(fragment);
+    }
+
+    /* =========================================================================
+       MOTOR DE ANIMAÇÃO (Scrollytelling Bidirecional + Física por Peso)
+       ========================================================================= */
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = reducedMotionQuery.matches;
+
+    const state = {
+      targetProgress: 0,
+      currentProgress: 0,
+      prevProgress: 0,
+      scrollVelocity: 0,
+      direction: 'idle',
+      targetMouseX: 0,
+      targetMouseY: 0,
+      currentMouseX: 0,
+      currentMouseY: 0,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      lastMobileLayerIndex: -1,
+      isDraggingRail: false
+    };
+
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const lerp = (start, end, t) => start + (end - start) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+    function getMaxScrollable() {
+      return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function updateTargetScroll() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      state.targetProgress = clamp(y / getMaxScrollable(), 0, 1);
+    }
+
+    function scrollToProgress(progress, smooth = false) {
+      const targetY = clamp(progress, 0, 1) * getMaxScrollable();
+      window.scrollTo({
+        top: targetY,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+
+    function onPointerMove(event) {
+      if (state.isDraggingRail) {
+        updateRailFromClientY(event.clientY);
+        return;
+      }
+      if (prefersReducedMotion || state.viewportWidth < 900) return;
+      const nx = (event.clientX / state.viewportWidth) * 2 - 1;
+      const ny = (event.clientY / state.viewportHeight) * 2 - 1;
+      state.targetMouseX = clamp(nx, -1, 1);
+      state.targetMouseY = clamp(ny, -1, 1);
+    }
+
+    function onPointerLeave() {
+      if (!state.isDraggingRail) {
+        state.targetMouseX = 0;
+        state.targetMouseY = 0;
+      }
+    }
+
+    function updateRailFromClientY(clientY) {
+      const rect = elements.progressTrack.getBoundingClientRect();
+      const ratio = clamp((clientY - rect.top) / Math.max(1, rect.height), 0, 1);
+      scrollToProgress(ratio, false);
+    }
+
+    /* =========================================================================
+       PARTÍCULAS ATMOSFÉRICAS DISCRETAS (Poeira dourada / vapor sutil)
+       ========================================================================= */
+    const ctx = elements.canvas.getContext('2d');
+    let particles = [];
+
+    function initAtmosphere() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      elements.canvas.width = Math.floor(state.viewportWidth * dpr);
+      elements.canvas.height = Math.floor(state.viewportHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = state.viewportWidth < 900 ? 18 : 34;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * state.viewportWidth,
+        y: Math.random() * state.viewportHeight,
+        radius: 0.8 + Math.random() * 2.2,
+        speedY: 0.12 + Math.random() * 0.28,
+        driftX: (Math.random() - 0.5) * 0.18,
+        alpha: 0.08 + Math.random() * 0.24,
+        parallax: 0.3 + Math.random() * 0.9
+      }));
+    }
+
+    function renderAtmosphere(scrollProgress) {
+      if (prefersReducedMotion || !ctx) return;
+
+      ctx.clearRect(0, 0, state.viewportWidth, state.viewportHeight);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.y -= p.speedY;
+        p.x += p.driftX;
+
+        if (p.y < -12) {
+          p.y = state.viewportHeight + 12;
+          p.x = Math.random() * state.viewportWidth;
+        }
+        if (p.x < -12) p.x = state.viewportWidth + 12;
+        if (p.x > state.viewportWidth + 12) p.x = -12;
+
+        const parallaxY = p.y - scrollProgress * 65 * p.parallax;
+        const wrappedY = ((parallaxY % state.viewportHeight) + state.viewportHeight) % state.viewportHeight;
+
+        ctx.beginPath();
+        ctx.arc(p.x, wrappedY, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(229, 178, 102, ${p.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    /* =========================================================================
+       LOOP PRINCIPAL (60fps, GPU-accelerated)
+       ========================================================================= */
+    function renderFrame(timestamp) {
+      // Se prefers-reduced-motion estiver ativo, apresenta composição estável semi-explodida
+      if (prefersReducedMotion) {
+        state.currentProgress = 0.72;
+        state.scrollVelocity = 0;
+      } else {
+        state.prevProgress = state.currentProgress;
+        state.currentProgress += (state.targetProgress - state.currentProgress) * CONFIG.scrollDamping;
+        state.scrollVelocity = state.currentProgress - state.prevProgress;
+
+        state.currentMouseX += (state.targetMouseX - state.currentMouseX) * CONFIG.mouseDamping;
+        state.currentMouseY += (state.targetMouseY - state.currentMouseY) * CONFIG.mouseDamping;
+      }
+
+      const p = clamp(state.currentProgress, 0, 1);
+
+      // Progresso global da explosão (0..1 entre 0% e holdStart=86%; segura em 1 nos últimos 14%)
+      const rawExplode = clamp(p / CONFIG.holdStart, 0, 1);
+      const explodeEase = easeOutCubic(rawExplode);
+
+      const isMobile = state.viewportWidth < 900;
+      const spreadMultiplier = isMobile
+        ? CONFIG.spreadMultiplierMobile
+        : CONFIG.spreadMultiplierDesktop;
+
+      // Calcula espaçamento vertical seguro para nunca cortar no topo ou base
+      const maxUsableHalfHeight = isMobile
+        ? state.viewportHeight * 0.34
+        : state.viewportHeight * 0.38;
+      const stepY = Math.min(maxUsableHalfHeight / 4, 82) * spreadMultiplier;
+
+      // Escala proporcional do conjunto montado para mobile
+      const assembledScaleFactor = isMobile ? 0.74 : 1.0;
+
+      // 1. Levitação sutil no estado montado (0%) e no respiro final (86%–100%)
+      const topIdleWeight = clamp(1 - p * 8, 0, 1);
+      const bottomIdleWeight = clamp((p - CONFIG.holdStart) / 0.1, 0, 1);
+      const idleY = prefersReducedMotion
+        ? 0
+        : Math.sin(timestamp * CONFIG.idleFloatSpeed) *
+          CONFIG.idleFloatAmplitude *
+          (topIdleWeight + bottomIdleWeight * 0.65);
+
+      // Leve "assentamento" elástico ao fechar completamente em 0%
+      const settleSquash = p < 0.03 ? 1 - Math.abs(state.scrollVelocity) * 1.4 : 1;
+
+      // 2. Paralaxe 3D do mouse no rig externo (sem conflitar com as camadas)
+      const mouseRotY = state.currentMouseX * CONFIG.mouseTiltStrengthY;
+      const mouseRotX = -state.currentMouseY * CONFIG.mouseTiltStrengthX;
+      elements.parallaxRig.style.transform = `rotateX(${mouseRotX.toFixed(2)}deg) rotateY(${mouseRotY.toFixed(2)}deg)`;
+      elements.stack.style.transform = `translate3d(0, ${idleY.toFixed(2)}px, 0) scaleY(${clamp(settleSquash, 0.96, 1).toFixed(4)})`;
+
+      // 3. Atualiza cada uma das 9 camadas com física individual por peso + velocidade do scroll
+      const velocityImpulse = clamp(state.scrollVelocity * 280, -10, 10);
+
+      for (let i = 0; i < layerNodes.length; i++) {
+        const node = layerNodes[i];
+        const { config, el, calloutEl } = node;
+
+        // Cada ingrediente acompanha o scroll com seu próprio peso/inércia
+        if (prefersReducedMotion) {
+          node.currentProgress = 0.72;
+        } else {
+          node.currentProgress += (state.targetProgress - node.currentProgress) * config.damping;
+        }
+
+        const layerRawExplode = clamp(node.currentProgress / CONFIG.holdStart, 0, 1);
+        const layerEase = easeOutCubic(layerRawExplode);
+
+        const startY = config.assembledY * assembledScaleFactor;
+        const endY = config.explodedSlot * stepY;
+        const y = lerp(startY, endY, layerEase);
+
+        // Micro-inclinação dinâmica reagindo à velocidade do scroll (sobe/desce)
+        const dynamicRotX = velocityImpulse * config.velocityTilt;
+        const rotX = lerp(0, config.tiltX, layerEase) + dynamicRotX;
+        const rotZ = lerp(0, config.tiltZ, layerEase) + dynamicRotX * 0.14;
+        const scale = lerp(1, config.scaleExploded, layerEase);
+
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+        // Fade-in/out bidirecional das legendas no desktop
+        if (!isMobile) {
+          const calloutProgress = clamp((layerRawExplode - config.calloutStart) / 0.16, 0, 1);
+          const slideOffset = (1 - calloutProgress) * (config.side === 'right' ? 14 : -14);
+          calloutEl.style.opacity = calloutProgress.toFixed(3);
+          calloutEl.style.transform = `translate3d(${slideOffset.toFixed(1)}px, -50%, 0)`;
+        }
+      }
+
+      // 4. Halo de luz quente e sombra de contato
+      const lightScale = lerp(0.84, 1.28, explodeEase);
+      const lightOpacity = lerp(0.72, 1.0, explodeEase);
+      elements.keyLight.style.transform = `translate(-50%, -50%) scale(${lightScale.toFixed(3)})`;
+      elements.keyLight.style.opacity = lightOpacity.toFixed(3);
+
+      const shadowY = lerp(88 * assembledScaleFactor, stepY * 4 + 62, explodeEase);
+      const shadowScale = lerp(1.0, 1.24, explodeEase);
+      const shadowOpacity = lerp(0.92, 0.4, explodeEase);
+      elements.contactShadow.style.transform = `translate(-50%, ${shadowY.toFixed(1)}px) scale(${shadowScale.toFixed(3)})`;
+      elements.contactShadow.style.opacity = shadowOpacity.toFixed(3);
+
+      // 5. Brilho especular (light sweep) sincronizado ao scroll
+      const sheenX = lerp(-62, 62, p);
+      const sheenOpacity = Math.sin(p * Math.PI) * 0.85 + 0.15;
+      elements.sheen.style.transform = `translate3d(${sheenX.toFixed(2)}%, 0, 40px)`;
+      elements.sheen.style.opacity = sheenOpacity.toFixed(3);
+
+      // 6. Dica inicial de scroll (desaparece entre 0% e 6%)
+      const cueOpacity = clamp(1 - p / 0.06, 0, 1);
+      elements.scrollCue.style.opacity = cueOpacity.toFixed(3);
+      elements.scrollCue.style.transform = `translate(-50%, ${(1 - cueOpacity) * 10}px)`;
+
+      // 7. Encerramento editorial (surge suavemente no hold final 86% -> 100%)
+      const whisperOpacity = clamp((p - CONFIG.holdStart) / 0.08, 0, 1);
+      elements.closingWhisper.style.opacity = whisperOpacity.toFixed(3);
+      elements.closingWhisper.style.transform = `translate(-50%, ${((1 - whisperOpacity) * 10).toFixed(1)}px)`;
+
+      // 8. Legenda flutuante dinâmica no mobile
+      if (isMobile) {
+        const mobileBarOpacity = clamp((rawExplode - 0.1) / 0.12, 0, 1) * (1 - whisperOpacity * 0.25);
+        elements.mobileCaptionBar.style.opacity = mobileBarOpacity.toFixed(3);
+        elements.mobileCaptionBar.style.transform = `translate(-50%, ${((1 - mobileBarOpacity) * 10).toFixed(1)}px)`;
+
+        const activeIdx = clamp(Math.floor(rawExplode * BURGER_LAYERS.length), 0, BURGER_LAYERS.length - 1);
+        if (activeIdx !== state.lastMobileLayerIndex) {
+          state.lastMobileLayerIndex = activeIdx;
+          const activeLayer = BURGER_LAYERS[activeIdx];
+          elements.mobileCaptionName.textContent = activeLayer.name;
+          elements.mobileCaptionIndex.textContent = `${activeLayer.index} / 09`;
+          elements.mobileCaptionDetail.textContent = activeLayer.detail;
+        }
+      }
+
+      // 9. Trilho vertical de progresso + Indicador dinâmico de estado/direção
+      elements.progressFill.style.transform = `scaleY(${p.toFixed(4)})`;
+      const pct = Math.round(p * 100);
+      elements.progressPercent.textContent = `${String(pct).padStart(2, '0')}%`;
+      elements.progressHitarea.setAttribute('aria-valuenow', String(pct));
+
+      let statusLabel = 'MONTADO';
+      if (p <= 0.02) {
+        statusLabel = 'MONTADO';
+      } else if (p >= CONFIG.holdStart) {
+        statusLabel = 'VISTA EXPLODIDA';
+      } else if (state.scrollVelocity > 0.0004) {
+        statusLabel = 'DESMONTANDO';
+      } else if (state.scrollVelocity < -0.0004) {
+        statusLabel = 'REMONTANDO';
+      } else {
+        statusLabel = elements.statusText.textContent;
+      }
+
+      if (elements.statusText.textContent !== statusLabel) {
+        elements.statusText.textContent = statusLabel;
+        elements.progressPhase.textContent = statusLabel;
+      }
+
+      // 10. Partículas atmosféricas
+      renderAtmosphere(p);
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(renderFrame);
+      }
+    }
+
+    /* =========================================================================
+       EVENTOS & BOOTSTRAP (Scroll, Mouse, Touch & Régua Interativa)
+       ========================================================================= */
+    function handleResize() {
+      state.viewportWidth = window.innerWidth;
+      state.viewportHeight = window.innerHeight;
+      initAtmosphere();
+      updateTargetScroll();
+    }
+
+    window.addEventListener('scroll', updateTargetScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+    // Interação de clique e arraste na régua lateral de progresso
+    elements.progressHitarea.addEventListener('pointerdown', (event) => {
+      state.isDraggingRail = true;
+      elements.progressHitarea.setPointerCapture(event.pointerId);
+      updateRailFromClientY(event.clientY);
+    });
+
+    window.addEventListener('pointerup', () => {
+      state.isDraggingRail = false;
+    });
+
+    // Navegação por teclado na régua lateral
+    elements.progressHitarea.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollToProgress(state.targetProgress + 0.08, true);
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollToProgress(state.targetProgress - 0.08, true);
+      }
+    });
+
+    reducedMotionQuery.addEventListener('change', (e) => {
+      prefersReducedMotion = e.matches;
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(renderFrame);
+      } else {
+        renderFrame(performance.now());
+      }
+    });
+
+    window.addEventListener('load', () => {
+      buildBurgerLayers();
+      handleResize();
+      requestAnimationFrame(renderFrame);
+    });
+  </script>
+</body>
+</html>

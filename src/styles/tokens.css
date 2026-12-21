@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --background: #291107;
+  --spotlight: #ad4a1b;
+  --ambient: #6d280d;
+  --edge: #1d0c06;
+  --glass-tint: #fff0dc0a;
+  --glass-border: #ffe0bb26;
+  --glass-highlight: #fff5e64d;
+  --cue-surface: #fbd8b514;
+  --cue-foreground: #fff0db;
+  --shadow: #1b0808a6;
+  --title-foreground: #ffffff;
+}
+:root {
+  --ingredient-glow: #ffc16b;
+  --label-foreground: #fff4e5;
+  --label-muted: #ecd2b8;
+  --label-accent: #ffd092;
+  --label-line: #ffd09280;
+  --caption-surface: #2c110dd9;
+}

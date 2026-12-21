@@ -1,0 +1,29 @@
+<svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="baseTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2C883" />
+              <stop offset="100%" stop-color="#C88236" />
+            </linearGradient>
+            <linearGradient id="baseSideGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C87A2E" />
+              <stop offset="65%" stop-color="#964C16" />
+              <stop offset="100%" stop-color="#5B290A" />
+            </linearGradient>
+          <pattern id="surfaceTexture" patternUnits="userSpaceOnUse" width="13" height="11">
+    <g opacity="0.12">
+      <ellipse cx="2.8" cy="3.1" rx="0.55" ry="0.4" fill="#65300d"/>
+      <ellipse cx="9.4" cy="8.2" rx="0.4" ry="0.5" fill="#65300d"/>
+      <path d="M5 6.4l1.4-.5M11 2l.8.3" stroke="#ffe8b8" stroke-width="0.45" stroke-linecap="round"/>
+      
+    </g>
+  </pattern></defs><g opacity="0.22" transform="translate(0 3.5)"><path d="M54 78 L366 78 L362 116 C358 136, 294 148, 210 148 C126 148, 62 136, 58 116 Z" fill="#1a0906" /><ellipse cx="210" cy="78" rx="156" ry="26" fill="#1a0906" /></g><g>
+          <!-- Corpo inferior do pão brioche -->
+          <path d="M54 78 L366 78 L362 116 C358 136, 294 148, 210 148 C126 148, 62 136, 58 116 Z" fill="url(#baseSideGrad)" stroke="#ffe8b8" stroke-opacity="0.2" stroke-width="0.65" stroke-linejoin="round" />
+<path d="M54 78 L366 78 L362 116 C358 136, 294 148, 210 148 C126 148, 62 136, 58 116 Z" fill="url(#surfaceTexture)" />
+          <!-- Superfície superior tostada na manteiga clarificada -->
+          <ellipse cx="210" cy="78" rx="156" ry="26" fill="url(#baseTopGrad)" />
+<ellipse cx="210" cy="78" rx="156" ry="26" fill="url(#surfaceTexture)" />
+          <ellipse cx="210" cy="78" rx="138" ry="19" fill="#DDA051" fill-opacity="0.45" />
+          <!-- Linha sutil de brilho na borda -->
+          <path d="M78 122 C122 136, 298 136, 342 122" stroke="#E5A952" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.3" />
+        </g></svg>

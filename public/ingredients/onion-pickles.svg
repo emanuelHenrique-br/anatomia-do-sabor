@@ -1,0 +1,35 @@
+<svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pickleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87B952" />
+              <stop offset="100%" stop-color="#3E6B24" />
+            </linearGradient>
+          <pattern id="surfaceTexture" patternUnits="userSpaceOnUse" width="13" height="11">
+    <g opacity="0.07">
+      <ellipse cx="2.8" cy="3.1" rx="0.55" ry="0.4" fill="#204e1b"/>
+      <ellipse cx="9.4" cy="8.2" rx="0.4" ry="0.5" fill="#204e1b"/>
+      <path d="M5 6.4l1.4-.5M11 2l.8.3" stroke="#e4ffb9" stroke-width="0.45" stroke-linecap="round"/>
+      
+    </g>
+  </pattern></defs><g opacity="0.22" transform="translate(0 3.5)"><ellipse cx="132" cy="92" rx="44" ry="15" fill="#1a0906" /><ellipse cx="286" cy="90" rx="46" ry="15" fill="#1a0906" /></g><g>
+          <!-- Medalhões de picles -->
+          <g>
+            <ellipse cx="132" cy="98" rx="44" ry="15" fill="#2E5119" />
+            <ellipse cx="132" cy="92" rx="44" ry="15" fill="url(#pickleGrad)" stroke="#2F541A" stroke-width="2.5" stroke-dasharray="6 3" />
+<ellipse cx="132" cy="92" rx="44" ry="15" fill="url(#surfaceTexture)" />
+            <ellipse cx="132" cy="92" rx="28" ry="8" fill="#B8DC85" fill-opacity="0.45" />
+          </g>
+          <g>
+            <ellipse cx="286" cy="96" rx="46" ry="15" fill="#2E5119" />
+            <ellipse cx="286" cy="90" rx="46" ry="15" fill="url(#pickleGrad)" stroke="#2F541A" stroke-width="2.5" stroke-dasharray="6 3" />
+<ellipse cx="286" cy="90" rx="46" ry="15" fill="url(#surfaceTexture)" />
+            <ellipse cx="286" cy="90" rx="28" ry="8" fill="#B8DC85" fill-opacity="0.45" />
+          </g>
+          <!-- Anéis de cebola roxa translúcida -->
+          <g fill="none">
+            <ellipse cx="196" cy="94" rx="68" ry="20" stroke="#7A2156" stroke-width="10" />
+            <ellipse cx="196" cy="92" rx="68" ry="20" stroke="#D78BB6" stroke-width="4.5" stroke-opacity="0.85" />
+            <ellipse cx="236" cy="98" rx="58" ry="17" stroke="#641845" stroke-width="9" />
+            <ellipse cx="236" cy="96" rx="58" ry="17" stroke="#EBC0D8" stroke-width="4" stroke-opacity="0.9" />
+          </g>
+        </g></svg>

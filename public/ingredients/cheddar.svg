@@ -1,0 +1,27 @@
+<svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cheddarGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#FFD452" />
+              <stop offset="46%" stop-color="#F49D1A" />
+              <stop offset="100%" stop-color="#C96508" />
+            </linearGradient>
+            <linearGradient id="cheddarSheen" x1="0" y1="0" x2="1" y2="0.6">
+              <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0" />
+            </linearGradient>
+          <pattern id="surfaceTexture" patternUnits="userSpaceOnUse" width="13" height="11">
+    <g opacity="0.035">
+      <ellipse cx="2.8" cy="3.1" rx="0.55" ry="0.4" fill="#ad5b08"/>
+      <ellipse cx="9.4" cy="8.2" rx="0.4" ry="0.5" fill="#ad5b08"/>
+      <path d="M5 6.4l1.4-.5M11 2l.8.3" stroke="#ffed9a" stroke-width="0.45" stroke-linecap="round"/>
+      
+    </g>
+  </pattern></defs><g opacity="0.22" transform="translate(0 3.5)"><path d="M54 88 C62 70, 140 62, 210 62 C280 62, 358 70, 366 88 C372 102, 354 126, 336 124 C318 122, 304 108, 276 112 C248 116, 232 146, 210 144 C188 142, 174 114, 144 112 C116 110, 102 128, 82 124 C64 120, 48 102, 54 88 Z" fill="#1a0906" /><path d="M92 80 C142 70, 268 70, 326 82 C292 84, 142 84, 92 80 Z" fill="#1a0906" /></g><g>
+          <!-- Manta de cheddar derretido com pontas caídas -->
+          <path d="M54 88 C62 70, 140 62, 210 62 C280 62, 358 70, 366 88 C372 102, 354 126, 336 124 C318 122, 304 108, 276 112 C248 116, 232 146, 210 144 C188 142, 174 114, 144 112 C116 110, 102 128, 82 124 C64 120, 48 102, 54 88 Z" fill="url(#cheddarGrad)" stroke="#ffed9a" stroke-opacity="0.2" stroke-width="0.65" stroke-linejoin="round" />
+<path d="M54 88 C62 70, 140 62, 210 62 C280 62, 358 70, 366 88 C372 102, 354 126, 336 124 C318 122, 304 108, 276 112 C248 116, 232 146, 210 144 C188 142, 174 114, 144 112 C116 110, 102 128, 82 124 C64 120, 48 102, 54 88 Z" fill="url(#surfaceTexture)" />
+          <!-- Reflexo quente de queijo fundido -->
+          <path d="M92 80 C142 70, 268 70, 326 82 C292 84, 142 84, 92 80 Z" fill="url(#cheddarSheen)" stroke="#ffed9a" stroke-opacity="0.2" stroke-width="0.65" stroke-linejoin="round" />
+<path d="M92 80 C142 70, 268 70, 326 82 C292 84, 142 84, 92 80 Z" fill="url(#surfaceTexture)" />
+          <path d="M198 114 Q210 132 222 114" stroke="#FFE694" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5" />
+        </g></svg>

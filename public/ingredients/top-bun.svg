@@ -1,0 +1,59 @@
+<svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bunTopGrad" cx="46%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#F6C873" />
+              <stop offset="35%" stop-color="#DC8D35" />
+              <stop offset="72%" stop-color="#A85719" />
+              <stop offset="100%" stop-color="#6B2F0B" />
+            </radialGradient>
+            <linearGradient id="bunRimGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7B56A" />
+              <stop offset="100%" stop-color="#8C4818" />
+            </linearGradient>
+            <linearGradient id="bunGloss" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#FFF5DE" stop-opacity="0.62" />
+              <stop offset="50%" stop-color="#FFE0A3" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#FFF5DE" stop-opacity="0" />
+            </linearGradient>
+          <pattern id="surfaceTexture" patternUnits="userSpaceOnUse" width="13" height="11">
+    <g opacity="0.1">
+      <ellipse cx="2.8" cy="3.1" rx="0.55" ry="0.4" fill="#4e230b"/>
+      <ellipse cx="9.4" cy="8.2" rx="0.4" ry="0.5" fill="#4e230b"/>
+      <path d="M5 6.4l1.4-.5M11 2l.8.3" stroke="#ffe7ab" stroke-width="0.45" stroke-linecap="round"/>
+      
+    </g>
+  </pattern></defs><g opacity="0.22" transform="translate(0 3.5)"><ellipse cx="210" cy="128" rx="164" ry="26" fill="#1a0906" /><path d="M46 126 C46 56, 114 22, 210 22 C306 22, 374 56, 374 126 C374 142, 304 150, 210 150 C116 150, 46 142, 46 126 Z" fill="#1a0906" /><path d="M98 66 C130 38, 224 30, 294 52 C258 46, 168 48, 118 78 C105 85, 90 74, 98 66 Z" fill="#1a0906" /></g><g>
+          <!-- Base interna levemente tostada -->
+          <ellipse cx="210" cy="128" rx="164" ry="26" fill="url(#bunRimGrad)" />
+<ellipse cx="210" cy="128" rx="164" ry="26" fill="url(#surfaceTexture)" />
+          <!-- Cúpula do pão brioche -->
+          <path d="M46 126 C46 56, 114 22, 210 22 C306 22, 374 56, 374 126 C374 142, 304 150, 210 150 C116 150, 46 142, 46 126 Z" fill="url(#bunTopGrad)" stroke="#ffe7ab" stroke-opacity="0.2" stroke-width="0.65" stroke-linejoin="round" />
+<path d="M46 126 C46 56, 114 22, 210 22 C306 22, 374 56, 374 126 C374 142, 304 150, 210 150 C116 150, 46 142, 46 126 Z" fill="url(#surfaceTexture)" />
+          <!-- Reflexo especular de manteiga glaceada -->
+          <path d="M98 66 C130 38, 224 30, 294 52 C258 46, 168 48, 118 78 C105 85, 90 74, 98 66 Z" fill="url(#bunGloss)" stroke="#ffe7ab" stroke-opacity="0.2" stroke-width="0.65" stroke-linejoin="round" />
+<path d="M98 66 C130 38, 224 30, 294 52 C258 46, 168 48, 118 78 C105 85, 90 74, 98 66 Z" fill="url(#surfaceTexture)" />
+          <ellipse cx="152" cy="54" rx="28" ry="8" transform="rotate(-14 152 54)" fill="#FFF7E6" fill-opacity="0.32" />
+          <!-- Sementes de gergelim tostado -->
+          <g fill="#F8E7C2" stroke="#9C6221" stroke-width="0.7">
+            <ellipse cx="145" cy="48" rx="5.2" ry="2.5" transform="rotate(-18 145 48)" />
+            <ellipse cx="182" cy="39" rx="5.5" ry="2.4" transform="rotate(8 182 39)" />
+            <ellipse cx="218" cy="36" rx="5.2" ry="2.5" transform="rotate(-6 218 36)" />
+            <ellipse cx="255" cy="44" rx="5.4" ry="2.4" transform="rotate(16 255 44)" />
+            <ellipse cx="288" cy="56" rx="5.0" ry="2.3" transform="rotate(26 288 56)" />
+            <ellipse cx="118" cy="68" rx="5.0" ry="2.3" transform="rotate(-28 118 68)" />
+            <ellipse cx="158" cy="65" rx="5.4" ry="2.5" transform="rotate(12 158 65)" />
+            <ellipse cx="198" cy="57" rx="5.6" ry="2.5" transform="rotate(-12 198 57)" />
+            <ellipse cx="238" cy="58" rx="5.2" ry="2.4" transform="rotate(14 238 58)" />
+            <ellipse cx="274" cy="70" rx="5.2" ry="2.4" transform="rotate(-20 274 70)" />
+            <ellipse cx="312" cy="78" rx="4.8" ry="2.3" transform="rotate(30 312 78)" />
+            <ellipse cx="96" cy="88" rx="4.8" ry="2.2" transform="rotate(-34 96 88)" />
+            <ellipse cx="136" cy="84" rx="5.3" ry="2.4" transform="rotate(10 136 84)" />
+            <ellipse cx="176" cy="79" rx="5.5" ry="2.5" transform="rotate(-8 176 79)" />
+            <ellipse cx="216" cy="76" rx="5.2" ry="2.5" transform="rotate(18 216 76)" />
+            <ellipse cx="256" cy="82" rx="5.4" ry="2.4" transform="rotate(-14 256 82)" />
+            <ellipse cx="294" cy="92" rx="5.0" ry="2.3" transform="rotate(20 294 92)" />
+            <ellipse cx="118" cy="102" rx="4.9" ry="2.2" transform="rotate(-16 118 102)" />
+            <ellipse cx="192" cy="96" rx="5.3" ry="2.4" transform="rotate(6 192 96)" />
+            <ellipse cx="242" cy="98" rx="5.1" ry="2.3" transform="rotate(-10 242 98)" />
+          </g>
+        </g></svg>

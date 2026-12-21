@@ -1,0 +1,70 @@
+<svg viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="water" cx="28%" cy="22%" r="75%">
+              <stop stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="0.25" stop-color="#fff5f0" stop-opacity="0.3" />
+              <stop offset="0.65" stop-color="#ffe7db" stop-opacity="0.06" />
+              <stop offset="1" stop-color="#5b0f08" stop-opacity="0.65" />
+            </radialGradient>
+            <g id="dew">
+              <ellipse cy="2" rx="5.5" ry="2.8" fill="#3e0b07" fill-opacity="0.38" />
+              <ellipse rx="5" ry="3.6" fill="url(#water)" stroke="#fff2eb" stroke-opacity="0.65" stroke-width="0.65" />
+              <path d="M-3-1.3Q-1.8-2.9 0-2.4" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" />
+              <ellipse cx="-1.8" cy="-1.5" rx="0.85" ry="0.6" fill="#ffffff" />
+              <path d="M1 2.1q1.5.5 2.5-.4" stroke="#fff3ed" stroke-opacity="0.85" stroke-width="0.65" stroke-linecap="round" />
+            </g>
+            <radialGradient id="tomatoSkin" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F04736" />
+              <stop offset="68%" stop-color="#C92219" />
+              <stop offset="100%" stop-color="#7F110C" />
+            </radialGradient>
+            <radialGradient id="tomatoFlesh" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#FF7C6B" />
+              <stop offset="60%" stop-color="#DF2F24" />
+              <stop offset="100%" stop-color="#A81912" />
+            </radialGradient>
+          <pattern id="surfaceTexture" patternUnits="userSpaceOnUse" width="13" height="11">
+    <g opacity="0.04">
+      <ellipse cx="2.8" cy="3.1" rx="0.55" ry="0.4" fill="#8c140e"/>
+      <ellipse cx="9.4" cy="8.2" rx="0.4" ry="0.5" fill="#8c140e"/>
+      <path d="M5 6.4l1.4-.5M11 2l.8.3" stroke="#ffc3a6" stroke-width="0.45" stroke-linecap="round"/>
+      
+    </g>
+  </pattern></defs><g opacity="0.22" transform="translate(0 3.5)"><ellipse cx="210" cy="90" rx="92" ry="26" fill="#1a0906" /><ellipse cx="210" cy="90" rx="82" ry="20" fill="#1a0906" /><ellipse cx="210" cy="90" rx="92" ry="26" fill="#1a0906" /><ellipse cx="210" cy="90" rx="82" ry="20" fill="#1a0906" /></g><g>
+          <!-- Fatia esquerda -->
+          <g transform="translate(-52, 4) rotate(-3 210 90)">
+            <ellipse cx="210" cy="98" rx="92" ry="26" fill="#7C110C" />
+            <ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#tomatoSkin)" />
+<ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#surfaceTexture)" />
+            <ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#tomatoFlesh)" />
+<ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#surfaceTexture)" />
+            <ellipse cx="176" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="244" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="176" cy="89" rx="5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <ellipse cx="244" cy="91" rx="5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+          </g>
+          <!-- Fatia direita sobreposta -->
+          <g transform="translate(56, 2) rotate(3 210 90)">
+            <ellipse cx="210" cy="98" rx="92" ry="26" fill="#7C110C" />
+            <ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#tomatoSkin)" />
+<ellipse cx="210" cy="90" rx="92" ry="26" fill="url(#surfaceTexture)" />
+            <ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#tomatoFlesh)" />
+<ellipse cx="210" cy="90" rx="82" ry="20" fill="url(#surfaceTexture)" />
+            <ellipse cx="178" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="242" cy="90" rx="22" ry="7" fill="#A61812" fill-opacity="0.55" />
+            <ellipse cx="180" cy="89" rx="4.5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <ellipse cx="242" cy="90" rx="4.5" ry="2" fill="#FDE0B6" fill-opacity="0.7" />
+            <!-- Brilho úmido -->
+            <path d="M156 80 Q210 71 264 80" stroke="#FFF2EE" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45" />
+          </g>
+        </g>
+        <g id="freshness">
+          <use href="#dew" transform="translate(104 94) rotate(-8)" />
+          <use href="#dew" transform="translate(146 81) scale(0.75)" />
+          <use href="#dew" transform="translate(178 106) rotate(10) scale(1.1)" />
+          <use href="#dew" transform="translate(225 85) rotate(-10)" />
+          <use href="#dew" transform="translate(260 104) scale(0.6)" />
+          <use href="#dew" transform="translate(292 84) rotate(8) scale(1.1)" />
+          <use href="#dew" transform="translate(326 100) scale(0.8)" />
+        </g>
+        </svg>

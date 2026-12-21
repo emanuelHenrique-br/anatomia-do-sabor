@@ -1,0 +1,80 @@
+# Anatomia do Sabor · Atelier 01
+
+Experiência interativa de um hambúrguer artesanal em nove camadas, construída com **React, TypeScript e Framer Motion**. A rolagem desmonta e recompõe o lanche; cada ingrediente responde com seu próprio peso.
+
+[▶ Assistir ao vídeo da interação](docs/demo.webm)
+
+![Anatomia do Sabor: ingredientes separados com legendas](docs/exploded.png)
+
+## Destaques
+
+- Animação reversível vinculada ao scroll, sem bloquear roda do mouse, toque ou teclado.
+- Profundidade sutil pelo cursor no desktop, com retorno suave ao centro.
+- Respostas diferentes por ingrediente: alface e molho leves; carne e base com mais inércia.
+- Nove SVGs com textura e reflexos, iluminação dinâmica e legendas responsivas.
+- Título que desaparece antes das legendas; detalhes de vidro sobre fundo laranja queimado e gotas de água apenas na alface e no tomate.
+- TypeScript estrito, lint, testes de navegador e CI no GitHub Actions.
+
+## Executar
+
+**Node.js 22.12+** e npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Validar e gerar produção
+
+```sh
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run preview
+```
+
+Os testes cobrem abertura e fechamento, reversão durante o movimento, controles nativos de teclado, limites das camadas em quatro tamanhos de tela, sequência das legendas, profundidade do mouse e movimento reduzido.
+
+## Como funciona
+
+`useScroll` fornece o progresso da rolagem. `useTransform` converte esse valor em posição, rotação, escala e opacidade; `useSpring` suaviza a cena e dá uma resposta própria para cada camada. O mouse atualiza MotionValues, sem renderizações React a cada movimento.
+
+As propriedades animadas são transformações e opacidade. Texturas e reflexos são vetoriais, preservando os contornos durante a ampliação. O layout considera largura e altura da tela para acomodar as camadas em celulares, inclusive na horizontal.
+
+Com `prefers-reduced-motion`, o scrub funcional acompanha o scroll diretamente, sem inércia, inclinação pelo mouse ou zoom. O conteúdo tem descrição para leitores de tela. As setas são apenas um indicador visual e não recebem foco. Nenhuma fonte ou imagem depende de serviço externo em tempo de execução.
+
+## Estrutura
+
+```text
+src/
+  components/  cena, camadas e legendas
+  hooks/       inclinação pelo cursor
+  data/        ingredientes e parâmetros físicos
+  styles/      tokens visuais e layout
+public/        SVGs, favicon e imagem de compartilhamento
+tests/         testes de interação com Playwright
+scripts/       captura reproduzível de vídeo e imagens
+docs/          vídeo e capturas para apresentação
+```
+
+## Publicar depois
+
+O projeto está configurado em `vercel.json`: framework **Vite**, build **npm run build** e saída **dist**. Importe o repositório na Vercel quando quiser publicar. Nenhuma publicação foi realizada nesta etapa.
+
+Após definir o endereço público, configure `VITE_SITE_URL` com a URL completa do projeto e gere outro build. O Vite produz a URL canônica e as imagens Open Graph/Twitter com endereços absolutos. Sem essa variável, o projeto mantém caminhos relativos e funciona em subdiretórios. Não são necessários tokens no código.
+
+A imagem de compartilhamento fica em `public/social-preview.png`; o favicon é um desenho vetorial próprio de um hambúrguer.
+
+## Recriar vídeo e imagens
+
+```sh
+npx playwright install chromium
+npm run media
+```
+
+O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de treze segundos e usa WebM.
+
+## Origem visual
+
+A composição, os nomes e as ilustrações partiram de `atelier_01_anatomia_do_sabor.html`, mantido como referência. Os SVGs receberam padrões vetoriais por material e reflexos desenhados, sem filtros de rasterização sobre os ingredientes. As gotas de água aparecem somente na alface e no tomate.
