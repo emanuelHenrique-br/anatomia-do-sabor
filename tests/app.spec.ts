@@ -160,6 +160,13 @@ test('mobile tap opens and closes a readable ingredient detail', async ({ browse
     expect(await detail.evaluate((node) => { const rect = node.getBoundingClientRect(); return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight; })).toBe(true);
     await page.getByRole('button', { name: 'Fechar detalhes do ingrediente' }).tap();
     await expect(page.locator('.ingredient-detail')).toHaveCount(0);
+    const base = page.getByRole('button', { name: 'Explorar Base Brioche', exact: true });
+    await base.tap();
+    const baseDetail = page.getByRole('region', { name: 'Detalhes de Base Brioche' });
+    await expect(baseDetail).toBeVisible();
+    const panelBounds = await baseDetail.boundingBox();
+    const ingredientBounds = await base.boundingBox();
+    expect(panelBounds!.y + panelBounds!.height).toBeLessThan(ingredientBounds!.y);
   } finally {
     await context.close();
   }

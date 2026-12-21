@@ -10,7 +10,7 @@ interface IngredientDetailProps {
 
 export function IngredientDetail({ ingredient, index, pinned, onClose }: IngredientDetailProps) {
   return (
-    <motion.aside className="ingredient-detail" role="region" aria-label={`Detalhes de ${ingredient.name}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+    <motion.aside className={`ingredient-detail${index >= 5 ? ' ingredient-detail--upper' : ''}`} role="region" aria-label={`Detalhes de ${ingredient.name}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
       <div className="detail-topline">
         <span className="detail-kicker">CAMADA {String(index + 1).padStart(2, '0')} / 09</span>
         {pinned && <button type="button" className="detail-close" aria-label="Fechar detalhes do ingrediente" onClick={onClose}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg></button>}

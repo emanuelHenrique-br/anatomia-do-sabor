@@ -308,6 +308,7 @@ body { margin: 0; }
 
 @media (max-width: 759px) {
   .ingredient-detail { right: 22px; bottom: 82px; width: calc(100% - 44px); max-width: 340px; padding: 16px 18px; }
+  .ingredient-detail--upper { top: 26px; bottom: auto; }
   .ingredient-detail h2 { font-size: 27px; margin-block: 6px 9px; }
   .ingredient-detail p { font-size: 11px; line-height: 1.55; }
   .detail-texture { padding-bottom: 9px; }
