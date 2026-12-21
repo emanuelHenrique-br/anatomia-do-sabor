@@ -2,7 +2,9 @@
 
 Experiência interativa de um hambúrguer artesanal em nove camadas, construída com **React, TypeScript e Framer Motion**. A rolagem desmonta e recompõe o lanche; cada ingrediente responde com seu próprio peso.
 
-[▶ Assistir ao vídeo da interação](docs/demo.webm)
+[**Abrir a demo online**](https://anatomia-do-sabor.vercel.app) · [Assistir ao vídeo da interação](docs/demo.webm)
+
+[![CI](https://github.com/emanuelHenrique-br/anatomia-do-sabor/actions/workflows/ci.yml/badge.svg)](https://github.com/emanuelHenrique-br/anatomia-do-sabor/actions/workflows/ci.yml)
 
 ![Anatomia do Sabor: ingredientes separados com legendas](docs/exploded.png)
 
@@ -58,11 +60,11 @@ scripts/       captura reproduzível de vídeo e imagens
 docs/          vídeo e capturas para apresentação
 ```
 
-## Publicar depois
+## Publicação
 
-O projeto está configurado em `vercel.json`: framework **Vite**, build **npm run build** e saída **dist**. Importe o repositório na Vercel quando quiser publicar. Nenhuma publicação foi realizada nesta etapa.
+A demo está publicada em **https://anatomia-do-sabor.vercel.app**, conectada à branch `main` deste repositório. O projeto usa **Vite**, build **npm run build**, saída **dist** e Node.js 22 na Vercel. As próximas alterações enviadas para `main` geram novas versões automaticamente.
 
-Após definir o endereço público, configure `VITE_SITE_URL` com a URL completa do projeto e gere outro build. O Vite produz a URL canônica e as imagens Open Graph/Twitter com endereços absolutos. Sem essa variável, o projeto mantém caminhos relativos e funciona em subdiretórios. Não são necessários tokens no código.
+`VITE_SITE_URL` está configurada na produção com o endereço público da demo. Para publicar uma cópia em outro domínio, ajuste essa variável e gere outro build. O Vite produz a URL canônica e as imagens Open Graph/Twitter com endereços absolutos. Sem essa variável, o projeto mantém caminhos relativos e funciona em subdiretórios. Não são necessários tokens no código.
 
 A imagem de compartilhamento fica em `public/social-preview.png`; o favicon é um desenho vetorial próprio de um hambúrguer.
 
