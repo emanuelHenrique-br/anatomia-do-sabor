@@ -20,3 +20,7 @@
   --label-line: #ffd09280;
   --caption-surface: #2c110dd9;
 }
+:root {
+  --beam-color: #ffd69f;
+  --detail-surface: #26100ded;
+}

@@ -49,6 +49,12 @@ try {
   await scrub(page, 0, 1, 3000);
   await delay(1000);
   await page.screenshot({ path: 'docs/exploded.png' });
+  await page.getByRole('button', { name: 'Explorar Blend Artesanal', exact: true }).click();
+  await delay(850);
+  await page.screenshot({ path: 'docs/exploring.png' });
+  await page.keyboard.press('Escape');
+  await page.mouse.move(0, 899);
+  await delay(250);
   await page.mouse.move(1000, 250);
   await delay(650);
   await page.mouse.move(0, 899);
@@ -66,6 +72,9 @@ try {
   await mobile.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await delay(200);
   await mobile.screenshot({ path: 'docs/mobile.png' });
+  await mobile.getByRole('button', { name: 'Explorar Tomate Caqui', exact: true }).tap();
+  await delay(250);
+  await mobile.screenshot({ path: 'docs/mobile-exploring.png' });
   await mobile.close();
   console.log('Created docs/demo.webm, docs/*.png, and public/social-preview.png.');
 } finally {

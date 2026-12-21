@@ -13,7 +13,8 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 - Animação reversível vinculada ao scroll, sem bloquear roda do mouse, toque ou teclado.
 - Profundidade sutil pelo cursor no desktop, com retorno suave ao centro.
 - Respostas diferentes por ingrediente: alface e molho leves; carne e base com mais inércia.
-- Nove SVGs com textura e reflexos, iluminação dinâmica e legendas responsivas.
+- Nove recortes fotográficos transparentes em WebP, iluminação dinâmica e legendas responsivas.
+- Exploração por mouse, toque e teclado: destaque da camada, painel de detalhes e fechamento por Escape.
 - Título que desaparece antes das legendas; detalhes de vidro sobre fundo laranja queimado e gotas de água apenas na alface e no tomate.
 - TypeScript estrito, lint, testes de navegador e CI no GitHub Actions.
 
@@ -36,13 +37,13 @@ npm run test:e2e
 npm run preview
 ```
 
-Os testes cobrem abertura e fechamento, reversão durante o movimento, controles nativos de teclado, limites das camadas em quatro tamanhos de tela, sequência das legendas, profundidade do mouse e movimento reduzido.
+Os onze testes cobrem abertura e fechamento, reversão durante o movimento, controles nativos de teclado, limites das camadas em quatro tamanhos de tela, sequência das legendas, profundidade do mouse, movimento reduzido e exploração por hover, clique, toque e teclado.
 
 ## Como funciona
 
 `useScroll` fornece o progresso da rolagem. `useTransform` converte esse valor em posição, rotação, escala e opacidade; `useSpring` suaviza a cena e dá uma resposta própria para cada camada. O mouse atualiza MotionValues, sem renderizações React a cada movimento.
 
-As propriedades animadas são transformações e opacidade. Texturas e reflexos são vetoriais, preservando os contornos durante a ampliação. O layout considera largura e altura da tela para acomodar as camadas em celulares, inclusive na horizontal.
+As propriedades animadas são transformações e opacidade. As fotos têm transparência preservada, versões responsivas de 960 px e uma versão maior para telas de alta densidade. O navegador escolhe o arquivo via `srcset`, sem filtros de desfoque sobre os ingredientes. O layout considera largura e altura da tela para acomodar as camadas em celulares, inclusive na horizontal.
 
 Com `prefers-reduced-motion`, o scrub funcional acompanha o scroll diretamente, sem inércia, inclinação pelo mouse ou zoom. O conteúdo tem descrição para leitores de tela. As setas são apenas um indicador visual e não recebem foco. Nenhuma fonte ou imagem depende de serviço externo em tempo de execução.
 
@@ -54,7 +55,7 @@ src/
   hooks/       inclinação pelo cursor
   data/        ingredientes e parâmetros físicos
   styles/      tokens visuais e layout
-public/        SVGs, favicon e imagem de compartilhamento
+public/        fotos responsivas, SVGs originais, favicon e imagem social
 tests/         testes de interação com Playwright
 scripts/       captura reproduzível de vídeo e imagens
 docs/          vídeo e capturas para apresentação
@@ -75,8 +76,18 @@ npx playwright install chromium
 npm run media
 ```
 
-O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de treze segundos e usa WebM.
+O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de quinze segundos e usa WebM.
 
 ## Origem visual
 
-A composição, os nomes e as ilustrações partiram de `atelier_01_anatomia_do_sabor.html`, mantido como referência. Os SVGs receberam padrões vetoriais por material e reflexos desenhados, sem filtros de rasterização sobre os ingredientes. As gotas de água aparecem somente na alface e no tomate.
+O projeto partiu de `atelier_01_anatomia_do_sabor.html`, mantido como referência com os SVGs originais. A versão atual usa nove imagens geradas com a ferramenta integrada `imagegen`, alinhadas à mesma direção de luz, perspectiva e paleta. As gotas aparecem apenas na alface e no tomate. O conjunto de prompts está documentado em [docs/image-prompts.md](docs/image-prompts.md).
+
+As imagens finais estão em `public/ingredients/photo/`. Para reconstruir as versões de 960 px a partir dos WebPs maiores:
+
+```sh
+npm run assets:optimize
+```
+
+O painel de exploração mantém a composição visível e funciona com mouse, toque e teclado.
+
+![Exploração de um ingrediente](docs/exploring.png)

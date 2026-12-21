@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "media": "node scripts/capture-media.mjs"
+    "media": "node scripts/capture-media.mjs",
+    "assets:optimize": "node scripts/optimize-photos.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
