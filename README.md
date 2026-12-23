@@ -8,7 +8,10 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 ## Demonstração visual
 
-![Demonstração: hambúrguer em camadas se desmontando e remontando](docs/demo-hq.webp)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/demo-mobile.webp" />
+  <img src="docs/demo-hq.webp" width="100%" alt="Demonstração: hambúrguer em camadas se desmontando e remontando" />
+</picture>
 
 [Ver imagem estática com legendas](docs/exploded.png) · [Assistir ao vídeo com controles](docs/demo.webm)
 
@@ -92,7 +95,7 @@ O script inicia um servidor local temporário na porta 4184, grava a abertura e 
 
 ### Animação para o perfil
 
-A animação WebP é capturada diretamente da aplicação em 1100 × 688 px, com qualidade 92, quadros independentes e cerca de 24 quadros por segundo. A sequência de retorno espelha os mesmos quadros para manter o loop contínuo. A imagem estática e o vídeo com controles continuam disponíveis acima.
+A animação WebP é capturada diretamente da aplicação em 1280 × 800 px, com qualidade 95, quadros independentes e 30 quadros por segundo. Uma curva quíntica suaviza a aceleração e a parada; a sequência de retorno espelha os mesmos quadros para manter o loop contínuo. Em telas de até 600 px, o navegador carrega uma versão menor de 768 × 480 px. A imagem estática e o vídeo com controles continuam disponíveis acima.
 
 Para recriar com Python e Edge instalados:
 
