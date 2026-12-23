@@ -44,7 +44,7 @@ with sync_playwright() as p:
 sequence = frames + frames[-2::-1]
 durations = [33 if i % 3 else 34 for i in range(len(sequence))]
 durations[0] = durations[steps] = 600
-output = root / 'docs/demo-layers.webp'
+output = root / 'docs/demo-stack.webp'
 sequence[0].save(output, save_all=True, append_images=sequence[1:],
     duration=durations, loop=0, quality=95, method=4, kmin=1, kmax=1)
 check = Image.open(output)
@@ -56,6 +56,6 @@ assert max(error) < 5, error
 frames[steps // 2].save(root.parent / 'animation-hq-review.png')
 print(f'{output.name}: {output.stat().st_size / 1024 / 1024:.2f} MB, {check.n_frames} quadros; erro médio RGB: {error}')
 mobile = [frame.resize((768, 480), Image.Resampling.LANCZOS) for frame in sequence]
-mobile[0].save(root / 'docs/demo-layers-mobile.webp', save_all=True,
+mobile[0].save(root / 'docs/demo-stack-mobile.webp', save_all=True,
     append_images=mobile[1:], duration=durations, loop=0, quality=90,
     method=4, kmin=1, kmax=1)

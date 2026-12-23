@@ -9,8 +9,8 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 ## Demonstração visual
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/demo-layers-mobile.webp" />
-  <img src="docs/demo-layers.webp" width="100%" alt="Demonstração: hambúrguer em camadas se desmontando e remontando" />
+  <source media="(max-width: 600px)" srcset="docs/demo-stack-mobile.webp" />
+  <img src="docs/demo-stack.webp" width="100%" alt="Demonstração: hambúrguer em camadas se desmontando e remontando" />
 </picture>
 
 [Ver imagem estática com legendas](docs/exploded.png) · [Assistir ao vídeo com controles](docs/demo.webm)
@@ -28,7 +28,7 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 - Animação reversível vinculada ao scroll, sem bloquear roda do mouse, toque ou teclado.
 - Profundidade sutil pelo cursor no desktop, com retorno suave ao centro.
-- Contornos calibrados pelo canal alpha das fotos, com espaçamento positivo em toda a animação e sem inclinações individuais que façam as camadas se atravessarem.
+- Montagem fechada com contato entre os recheios; abertura sincronizada, sem inversão da ordem das camadas ou inclinações individuais.
 - Nove recortes fotográficos transparentes em WebP, iluminação dinâmica e legendas responsivas.
 - Título que desaparece antes das legendas; detalhes de vidro sobre fundo laranja queimado e gotas de água apenas na alface e no tomate.
 - TypeScript estrito, lint, testes de navegador e CI no GitHub Actions.
@@ -58,7 +58,7 @@ Os testes cobrem abertura e fechamento, reversão durante o movimento, controles
 
 `useScroll` fornece o progresso da rolagem. `useTransform` converte esse valor em posição, rotação, escala e opacidade; uma única `useSpring` suaviza o progresso compartilhado pelas camadas. Assim, as camadas mantêm sua ordem em vez de se ultrapassarem por diferenças de inércia. O mouse atualiza MotionValues, sem renderizações React a cada movimento.
 
-As posições inicial e final são calculadas a partir dos contornos visíveis das fotos (`python scripts/calibrate-layout.py`), com espessuras calibradas e uma folga entre camadas. A interpolação compartilhada preserva essa separação. Os testes também medem o canal alpha das imagens carregadas no navegador para verificar os contornos durante o movimento.
+As posições são calculadas pelo canal alpha das fotos (`python scripts/calibrate-layout.py`). Na montagem, as superfícies centrais encostam com oclusão controlada para formar um lanche fechado. Na abertura, os contornos ficam separados. A interpolação compartilhada mantém a ordem das camadas. Os testes verificam tanto o fechamento sem vãos quanto a separação na vista aberta.
 
 As propriedades animadas são transformações e opacidade. As fotos têm transparência preservada, versões responsivas de 960 px e uma versão maior para telas de alta densidade. O navegador escolhe o arquivo via `srcset`, sem filtros de desfoque sobre os ingredientes. O layout considera largura e altura da tela para acomodar as camadas em celulares, inclusive na horizontal.
 
