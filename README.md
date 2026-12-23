@@ -8,7 +8,9 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 ## Demonstração visual
 
-![Anatomia do Sabor: ingredientes separados com legendas](docs/exploded.png)
+![Demonstração: hambúrguer em camadas se desmontando e remontando](docs/demo.gif)
+
+[Ver imagem estática com legendas](docs/exploded.png) · [Assistir ao vídeo com controles](docs/demo.webm)
 
 <details>
 <summary>Ver o hambúrguer montado e a versão de celular</summary>
@@ -87,6 +89,16 @@ npm run media
 ```
 
 O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de treze segundos e usa WebM.
+
+### GIF para o perfil
+
+O GIF de dez segundos usa o vídeo real acima, em 640 px e 12 quadros por segundo. Para recriar (Python e FFmpeg):
+
+```sh
+python scripts/create-profile-gif.py
+```
+
+Sem FFmpeg no PATH, instale `imageio-ffmpeg` com `python -m pip install imageio-ffmpeg`. A imagem estática e o vídeo com controles continuam disponíveis ao lado da animação.
 
 ## Origem visual
 
