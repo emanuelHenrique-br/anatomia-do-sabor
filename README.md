@@ -6,7 +6,18 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 [![CI](https://github.com/emanuelHenrique-br/anatomia-do-sabor/actions/workflows/ci.yml/badge.svg)](https://github.com/emanuelHenrique-br/anatomia-do-sabor/actions/workflows/ci.yml)
 
+## Demonstração visual
+
 ![Anatomia do Sabor: ingredientes separados com legendas](docs/exploded.png)
+
+<details>
+<summary>Ver o hambúrguer montado e a versão de celular</summary>
+
+![Hambúrguer montado](docs/assembled.png)
+
+<img src="docs/mobile.png" width="360" alt="Anatomia do Sabor em celular" />
+
+</details>
 
 ## Destaques
 
