@@ -1,4 +1,4 @@
-import { motion, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useTransform, type MotionValue } from 'framer-motion';
 import type { Ingredient } from '../data/ingredients';
 import { IngredientCallout } from './IngredientCallout';
 
@@ -11,8 +11,9 @@ interface BurgerLayerProps {
 
 export function BurgerLayer({ ingredient, position, progress, reduced }: BurgerLayerProps) {
   const assembledY = `${ingredient.assembledY / 4.2}cqw`;
-  const weightedProgress = useSpring(progress, { stiffness: ingredient.stiffness, damping: 30, restDelta: 0.0001 });
-  const layerProgress = reduced ? progress : weightedProgress;
+  // Todas as camadas compartilham a mesma fase. Molas independentes permitem
+  // que ingredientes vizinhos se ultrapassem durante inversões da rolagem.
+  const layerProgress = progress;
   const y = useTransform(layerProgress, [0, 1], [assembledY, `${ingredient.explodedSlot * 17}cqw`]);
   const rotateX = useTransform(layerProgress, [0, 1], [0, ingredient.tiltX]);
   const rotateZ = useTransform(layerProgress, [0, 1], [0, ingredient.tiltZ]);

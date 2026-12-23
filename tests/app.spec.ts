@@ -2,6 +2,27 @@ import { test, expect } from '@playwright/test';
 
 const layerY = (page: import('@playwright/test').Page) => page.locator('[data-layer="top-bun"]').evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m42);
 
+test('ingredient order is preserved throughout fast scrolling and reversals', async ({ page }) => {
+  await page.goto('/');
+  const violations = await page.evaluate(async () => {
+    const layers = [...document.querySelectorAll('.burger-layer')];
+    const range = document.documentElement.scrollHeight - innerHeight;
+    const failures: string[] = [];
+    for (const target of [1, 0.2, 0.9, 0, 1, 0]) {
+      scrollTo(0, range * target);
+      for (let frame = 0; frame < 36; frame++) {
+        await new Promise(requestAnimationFrame);
+        const ys = layers.map(node => new DOMMatrix(getComputedStyle(node).transform).m42);
+        ys.slice(1).forEach((y, i) => {
+          if (y <= ys[i]!) failures.push(`${layers[i]!.getAttribute('data-layer')} crossed ${layers[i+1]!.getAttribute('data-layer')}`);
+        });
+      }
+    }
+    return failures;
+  });
+  expect(violations).toEqual([]);
+});
+
 test('only the burger is visible and native keyboard scrolling reverses the animation', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

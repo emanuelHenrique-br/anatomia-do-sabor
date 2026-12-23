@@ -1,6 +1,6 @@
 # Anatomia do Sabor · Atelier 01
 
-Experiência interativa de um hambúrguer artesanal em nove camadas, construída com **React, TypeScript e Framer Motion**. A rolagem desmonta e recompõe o lanche; cada ingrediente responde com seu próprio peso.
+Experiência interativa de um hambúrguer artesanal em nove camadas, construída com **React, TypeScript e Framer Motion**. A rolagem desmonta e recompõe o lanche, mantendo a ordem dos ingredientes.
 
 [**Abrir a demo online**](https://anatomia-do-sabor.vercel.app) · [Assistir ao vídeo da interação](docs/demo.webm)
 
@@ -28,7 +28,7 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 - Animação reversível vinculada ao scroll, sem bloquear roda do mouse, toque ou teclado.
 - Profundidade sutil pelo cursor no desktop, com retorno suave ao centro.
-- Respostas diferentes por ingrediente: alface e molho leves; carne e base com mais inércia.
+- Movimento sincronizado entre os ingredientes, preservando a ordem durante a abertura, a montagem e as inversões da rolagem.
 - Nove recortes fotográficos transparentes em WebP, iluminação dinâmica e legendas responsivas.
 - Título que desaparece antes das legendas; detalhes de vidro sobre fundo laranja queimado e gotas de água apenas na alface e no tomate.
 - TypeScript estrito, lint, testes de navegador e CI no GitHub Actions.
@@ -56,7 +56,7 @@ Os testes cobrem abertura e fechamento, reversão durante o movimento, controles
 
 ## Como funciona
 
-`useScroll` fornece o progresso da rolagem. `useTransform` converte esse valor em posição, rotação, escala e opacidade; `useSpring` suaviza a cena e dá uma resposta própria para cada camada. O mouse atualiza MotionValues, sem renderizações React a cada movimento.
+`useScroll` fornece o progresso da rolagem. `useTransform` converte esse valor em posição, rotação, escala e opacidade; uma única `useSpring` suaviza o progresso compartilhado pelas camadas. Assim, as camadas mantêm sua ordem em vez de se ultrapassarem por diferenças de inércia. O mouse atualiza MotionValues, sem renderizações React a cada movimento.
 
 As propriedades animadas são transformações e opacidade. As fotos têm transparência preservada, versões responsivas de 960 px e uma versão maior para telas de alta densidade. O navegador escolhe o arquivo via `srcset`, sem filtros de desfoque sobre os ingredientes. O layout considera largura e altura da tela para acomodar as camadas em celulares, inclusive na horizontal.
 
