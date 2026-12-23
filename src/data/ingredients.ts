@@ -3,12 +3,10 @@ export interface Ingredient {
   name: string;
   detail: string;
   assembledY: number;
-  explodedSlot: number;
-  tiltX: number;
-  tiltZ: number;
-  scaleExploded: number;
-  stiffness: number;
+  explodedY: number;
   photoScaleY: number;
+  visibleTop: number;
+  visibleBottom: number;
 }
 
 export const ingredients: readonly Ingredient[] = [
@@ -16,108 +14,90 @@ export const ingredients: readonly Ingredient[] = [
     "id": "top-bun",
     "name": "Pão Brioche",
     "detail": "Glaceado na manteiga & gergelim tostado",
-    "assembledY": -86,
-    "explodedSlot": -4.0,
-    "tiltX": -6.0,
-    "tiltZ": -1.8,
-    "scaleExploded": 1.02,
-    "stiffness": 260,
-    "photoScaleY": 0.9
+    "assembledY": -168.216481,
+    "photoScaleY": 0.75,
+    "visibleTop": -0.14741918665276327,
+    "visibleBottom": 0.14233576642335766,
+    "explodedY": -295.896481
   },
   {
     "id": "sauce",
     "name": "Molho Artesanal",
     "detail": "Emulsão defumada com páprica e ervas",
-    "assembledY": -39,
-    "explodedSlot": -3.0,
-    "tiltX": -4.0,
-    "tiltZ": 1.4,
-    "scaleExploded": 1.01,
-    "stiffness": 310,
-    "photoScaleY": 0.52
+    "assembledY": -97.120423,
+    "photoScaleY": 0.22,
+    "visibleTop": -0.022940563086548484,
+    "visibleBottom": 0.02856100104275287,
+    "explodedY": -192.880423
   },
   {
     "id": "lettuce",
     "name": "Alface Crespa",
     "detail": "Folhas frescas colhidas na hora",
-    "assembledY": -14,
-    "explodedSlot": -2.0,
-    "tiltX": -2.5,
-    "tiltZ": -1.2,
-    "scaleExploded": 1.04,
-    "stiffness": 340,
-    "photoScaleY": 0.6
+    "assembledY": -59.302466,
+    "photoScaleY": 0.45,
+    "visibleTop": -0.057481751824817524,
+    "visibleBottom": 0.06803962460896767,
+    "explodedY": -123.142466
   },
   {
     "id": "tomato",
     "name": "Tomate Caqui",
     "detail": "Fatias finas com flor de sal",
-    "assembledY": 3,
-    "explodedSlot": -1.0,
-    "tiltX": -1.5,
-    "tiltZ": 1.6,
-    "scaleExploded": 1.02,
-    "stiffness": 300,
-    "photoScaleY": 0.56
+    "assembledY": -12.018087,
+    "photoScaleY": 0.36,
+    "visibleTop": -0.0405422314911366,
+    "visibleBottom": 0.05086548488008342,
+    "explodedY": -43.938087
   },
   {
     "id": "onion-pickles",
     "name": "Cebola Roxa & Picles",
     "detail": "Anéis crus e conserva crocante",
-    "assembledY": 13,
-    "explodedSlot": 0.0,
-    "tiltX": 0.0,
-    "tiltZ": -1.5,
-    "scaleExploded": 1.03,
-    "stiffness": 280,
-    "photoScaleY": 0.58
+    "assembledY": 22.981621,
+    "photoScaleY": 0.3,
+    "visibleTop": -0.02846715328467153,
+    "visibleBottom": 0.035818561001042755,
+    "explodedY": 22.981621
   },
   {
     "id": "cheddar",
     "name": "Cheddar Envelhecido",
     "detail": "Fatia dupla em ponto de fusão",
-    "assembledY": 23,
-    "explodedSlot": 1.0,
-    "tiltX": 1.5,
-    "tiltZ": 1.2,
-    "scaleExploded": 1.03,
-    "stiffness": 230,
-    "photoScaleY": 0.58
+    "assembledY": 51.676184,
+    "photoScaleY": 0.24,
+    "visibleTop": -0.028501827040194883,
+    "visibleBottom": 0.032009744214372714,
+    "explodedY": 83.596184
   },
   {
     "id": "patty",
     "name": "Blend Artesanal",
     "detail": "180g selado na brasa alta",
-    "assembledY": 43,
-    "explodedSlot": 2.0,
-    "tiltX": 2.5,
-    "tiltZ": -1.0,
-    "scaleExploded": 1.04,
-    "stiffness": 145,
-    "photoScaleY": 0.66
+    "assembledY": 103.921445,
+    "photoScaleY": 0.52,
+    "visibleTop": -0.0883837330552659,
+    "visibleBottom": 0.09380604796663192,
+    "explodedY": 167.761445
   },
   {
     "id": "bacon",
     "name": "Bacon Defumado",
     "detail": "Tiras caramelizadas e crocantes",
-    "assembledY": 78,
-    "explodedSlot": 3.0,
-    "tiltX": 4.0,
-    "tiltZ": 1.8,
-    "scaleExploded": 1.02,
-    "stiffness": 210,
-    "photoScaleY": 0.55
+    "assembledY": 154.985386,
+    "photoScaleY": 0.3,
+    "visibleTop": -0.023774765380604797,
+    "visibleBottom": 0.03988529718456726,
+    "explodedY": 250.745386
   },
   {
     "id": "bottom-bun",
     "name": "Base Brioche",
     "detail": "Tostada na manteiga clarificada",
-    "assembledY": 94,
-    "explodedSlot": 4.0,
-    "tiltX": 6.0,
-    "tiltZ": -0.8,
-    "scaleExploded": 1.0,
-    "stiffness": 165,
-    "photoScaleY": 0.68
+    "assembledY": 192.577795,
+    "photoScaleY": 0.5,
+    "visibleTop": -0.04562043795620438,
+    "visibleBottom": 0.08941605839416057,
+    "explodedY": 320.257795
   }
 ];

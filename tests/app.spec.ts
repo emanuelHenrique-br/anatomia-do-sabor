@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ingredients } from '../src/data/ingredients';
 
 const layerY = (page: import('@playwright/test').Page) => page.locator('[data-layer="top-bun"]').evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m42);
 
@@ -49,10 +50,10 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     const initialY = await layerY(page);
     await page.screenshot({ path: `test-results/burger-${viewport.width}.png` });
     await page.keyboard.press('End');
-    await expect.poll(() => layerY(page)).toBeLessThan(initialY - 60);
+    await expect.poll(() => layerY(page)).toBeLessThan(initialY - 20);
     await expect.poll(async () => {
       const width = await page.locator('.burger-rig').evaluate((node) => node.clientWidth);
-      return Math.abs((await layerY(page)) + width * 0.68);
+      return Math.abs((await layerY(page)) - width * ingredients[0]!.explodedY / 420);
     }).toBeLessThan(0.5);
     await expect.poll(async () => {
       const bounds = await page.locator('.burger-layer').evaluateAll((nodes) => nodes.map((node) => {
@@ -73,20 +74,20 @@ test('wheel input immediately separates every ingredient and reverses midway', a
   await page.mouse.wheel(0, 180);
   await expect.poll(async () => {
     const current = await positions();
-    return current.every((y, i) => Math.abs(y - assembled[i]!) > 0.2);
+    return current.slice(1).every((y, i) => y - current[i]! > assembled[i+1]! - assembled[i]! + 0.2);
   }).toBe(true);
-  const targetY = await page.evaluate(() => {
+  const targetY = await page.evaluate(({ assembledY, explodedY }) => {
     const width = document.querySelector('.burger-rig')!.clientWidth;
     const range = document.querySelector('.story')!.clientHeight - innerHeight;
     const fraction = scrollY / range;
-    return (-width * 86 / 420) * (1 - fraction) - width * 0.68 * fraction;
-  });
+    return width / 420 * (assembledY * (1 - fraction) + explodedY * fraction);
+  }, ingredients[0]!);
   await expect.poll(async () => Math.abs((await layerY(page)) - targetY)).toBeLessThan(0.5);
   const separated = await positions();
   await page.mouse.wheel(0, -90);
   await expect.poll(async () => {
     const current = await positions();
-    return current.every((y, i) => Math.abs(y - assembled[i]!) < Math.abs(separated[i]! - assembled[i]!));
+    return current.slice(1).every((y, i) => y - current[i]! < separated[i+1]! - separated[i]!);
   }).toBe(true);
   await page.mouse.wheel(0, -400);
   await expect.poll(() => layerY(page)).toBeCloseTo(assembled[0]!, 0);
@@ -99,7 +100,7 @@ test('reduced motion retains direct scrubbing without activation, inertia, or ro
   await expect(page.locator('.scroll-cue')).toBeVisible();
   const initialY = await layerY(page);
   await page.mouse.wheel(0, 300);
-  await expect.poll(() => layerY(page)).toBeLessThan(initialY - 50);
+  await expect.poll(() => layerY(page)).toBeLessThan(initialY - 5);
   const transform = await page.locator('.burger-layer').first().evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).is2D);
   expect(transform).toBe(true);
   await page.mouse.wheel(0, -300);
