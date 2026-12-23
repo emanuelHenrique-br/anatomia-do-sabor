@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
-  test(`visible ingredient pixels never intersect at ${viewport.width}px`, async ({ page }) => {
+  test(`sandwich closes in contact and ingredients separate cleanly at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
     const failures = await page.evaluate(async () => {
@@ -35,7 +35,12 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
             return { top: rect.top + bounds[i]!.top * rect.height, bottom: rect.top + bounds[i]!.bottom * rect.height };
           });
           actual.slice(1).forEach((box, i) => {
-            if (box.top < actual[i]!.bottom - 1) errors.push(`layers ${i}/${i+1}, overlap ${actual[i]!.bottom-box.top}px`);
+            if (fraction >= .55 && frame >= 20 && box.top < actual[i]!.bottom - 1) {
+              errors.push(`opened layers ${i}/${i+1}, overlap ${actual[i]!.bottom-box.top}px`);
+            }
+            if (fraction === 0 && frame >= 25 && box.top > actual[i]!.bottom + 2) {
+              errors.push(`closed sandwich has air gap at ${i}/${i+1}: ${box.top-actual[i]!.bottom}px`);
+            }
           });
         }
       }

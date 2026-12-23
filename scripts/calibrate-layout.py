@@ -21,7 +21,28 @@ for item, scale in zip(items, thickness):
     item.pop('tiltZ', None)
     item.pop('scaleExploded', None)
 
-for key, gap in [('assembledY', 0.004), ('explodedY', 0.080)]:
+contacts = []
+for item in items:
+    image = Image.open(root / f'public/ingredients/photo/{item["id"]}.webp')
+    core = image.getchannel('A').crop((int(image.width*.4), 0, int(image.width*.6), image.height))
+    bounds = core.point(lambda a: 255 if a >= 192 else 0).getbbox()
+    contacts.append(((bounds[1]/image.height-.5)*(180/420)*item['photoScaleY'],
+                     (bounds[3]/image.height-.5)*(180/420)*item['photoScaleY']))
+
+# Na montagem, as superfícies centrais encostam, com oclusão pequena e fixa.
+# O contorno total continua sendo usado na vista separada.
+cursor = 0
+for index, item in enumerate(items):
+    top, bottom = contacts[index]
+    if index:
+        previous = contacts[index-1]
+        cursor -= .65 * min(previous[1]-previous[0], bottom-top)
+    item['assembledY'] = cursor-top
+    cursor += bottom-top
+for item in items:
+    item['assembledY'] = round((item['assembledY']-cursor/2)*420, 6)
+
+for key, gap in [('explodedY', 0.080)]:
     cursor = 0
     for item in items:
         item[key] = cursor - item['visibleTop']
@@ -43,4 +64,4 @@ interface = '''export interface Ingredient {
 
 '''
 path.write_text(interface + 'export const ingredients: readonly Ingredient[] = ' + json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
-print('Pilha calibrada: contornos separados em toda a interpolação.')
+print('Pilha calibrada: contato na montagem e contornos separados na abertura.')
