@@ -8,7 +8,7 @@ Experiência interativa de um hambúrguer artesanal em nove camadas, construída
 
 ## Demonstração visual
 
-![Demonstração: hambúrguer em camadas se desmontando e remontando](docs/demo.gif)
+![Demonstração: hambúrguer em camadas se desmontando e remontando](docs/demo-hq.webp)
 
 [Ver imagem estática com legendas](docs/exploded.png) · [Assistir ao vídeo com controles](docs/demo.webm)
 
@@ -90,15 +90,18 @@ npm run media
 
 O script inicia um servidor local temporário na porta 4184, grava a abertura e a remontagem, captura versões desktop/mobile e gera a imagem social de 1200 × 630. O vídeo tem cerca de treze segundos e usa WebM.
 
-### GIF para o perfil
+### Animação para o perfil
 
-O GIF de dez segundos usa o vídeo real acima, em 640 px e 12 quadros por segundo. Para recriar (Python e FFmpeg):
+A animação WebP é capturada diretamente da aplicação em 1100 × 688 px, com qualidade 92, quadros independentes e cerca de 24 quadros por segundo. A sequência de retorno espelha os mesmos quadros para manter o loop contínuo. A imagem estática e o vídeo com controles continuam disponíveis acima.
+
+Para recriar com Python e Edge instalados:
 
 ```sh
-python scripts/create-profile-gif.py
+python -m pip install pillow playwright
+python scripts/create-profile-animation.py
 ```
 
-Sem FFmpeg no PATH, instale `imageio-ffmpeg` com `python -m pip install imageio-ffmpeg`. A imagem estática e o vídeo com controles continuam disponíveis ao lado da animação.
+Use `--url http://127.0.0.1:5173` para capturar uma versão local em execução.
 
 ## Origem visual
 
